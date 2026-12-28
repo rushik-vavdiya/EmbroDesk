@@ -1,62 +1,75 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import Button from "../components/Button.jsx";
-import { NAV } from "../config/nav.js";
+import { ArrowRight, Languages, ShieldCheck, Smartphone } from "lucide-react";
 import { useAuth } from "../context/AuthContext.js";
 import useAuthModal from "../hooks/useAuthModal.js";
 import { landing } from "../lib/view.js";
-import { GROUPS, TOPICS } from "../site/content.js";
-import { Cards, Flow, Section, useSite } from "../site/shared.jsx";
+import { slug } from "../site/content.js";
+import HomeSections from "../site/HomeSections.jsx";
+import { after, Cloth, Ribbon } from "../site/motion.jsx";
+import LiveStitch from "../site/LiveStitch.jsx";
+import { SCREENS, screenOf, useSite } from "../site/shared.jsx";
 
-// A run of satin stitches along a curve: the one picture on this page
-const petals = Array.from({ length: 12 }, (_, i) => i * 30);
-const Motif = () => (
-  <svg viewBox="-110 -110 220 220" className="w-full max-w-md" aria-hidden="true">
-    {petals.map((a) => <g key={a} transform={`rotate(${a})`}>{Array.from({ length: 26 }, (_, i) => { const y = -28 - i * 2.6, w = 13 * Math.sin((Math.PI * (i + 0.6)) / 26.6); return <line key={i} x1={-w} y1={y + 2} x2={w} y2={y - 2} stroke={a % 60 ? "#0f766e" : "#c2410c"} strokeWidth="1.7" strokeLinecap="round" />; })}</g>)}
-    {Array.from({ length: 40 }, (_, i) => <line key={i} x1={Math.cos((i * Math.PI) / 20) * 11} y1={Math.sin((i * Math.PI) / 20) * 11} x2={Math.cos((i * Math.PI) / 20) * 21} y2={Math.sin((i * Math.PI) / 20) * 21} stroke="#ca8a04" strokeWidth="1.8" strokeLinecap="round" />)}
-  </svg>
-);
-// The front page of the website. Logged-in people can read it too.
-export default function Home() {
-  const { user } = useAuth(), { openAuth } = useAuthModal(), { t, language, words, rich } = useSite();
-  const start = user
-    ? <Link to={landing(user.role)} className="inline-flex min-h-11 items-center gap-2 rounded-md bg-teal-700 px-5 text-sm font-medium text-white hover:bg-teal-800">{words.dashboard}<ArrowRight className="size-4" /></Link>
-    : <><Button size="lg" onClick={() => openAuth("register")}>{t("Register your business")}</Button><Button size="lg" variant="secondary" onClick={() => openAuth("login")}>{t("Log in")}</Button></>;
+const STEPS = ["/designs", "/orders", "/production", "/challans", "/invoices"];
+const POINT_ICONS = [Languages, Smartphone, ShieldCheck];
+const big = "group inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 text-[15px] font-medium transition duration-200 hover:-translate-y-0.5 active:translate-y-0";
+const solid = `${big} bg-amber-400 text-teal-950 hover:bg-amber-300 hover:shadow-lg hover:shadow-amber-400/30`;
+const Nudge = () => <ArrowRight aria-hidden className="size-4 transition group-hover:translate-x-1" />;
+
+function Hero() {
+  const { user } = useAuth(), { openAuth } = useAuthModal(), { t, words } = useSite(), h = words.hero;
   return (
-    <div lang={language}>
-      <div className="mx-auto grid max-w-[1600px] items-center gap-8 px-4 py-8 text-center sm:px-8 sm:py-16 md:grid-cols-[1.2fr_1fr] md:text-left lg:py-20">
+    <section className="relative overflow-hidden bg-teal-950 text-white">
+      <Cloth />
+      <div className="relative mx-auto grid max-w-[1600px] items-center gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:min-h-[calc(100dvh-7.5rem)] lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div>
-          <h1 className="text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl">{words.heroTitle}</h1>
-          <p className="mx-auto mt-4 max-w-lg leading-relaxed text-stone-600 md:mx-0">{words.heroText}</p>
-          <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center md:justify-start">{start}<Link to="/features" className="px-2 text-sm font-medium text-teal-800 hover:underline">{words.see}</Link></div>
+          <p className="inline-flex animate-rise items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-sm font-medium text-teal-50">
+            <span className="relative flex size-2"><span className="absolute inset-0 animate-ping rounded-full bg-amber-300 opacity-60" /><span className="relative size-2 rounded-full bg-amber-300" /></span>{h.badge}
+          </p>
+          <h1 style={after(50)} className="mt-5 animate-rise text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl xl:text-6xl [&:lang(gu)]:leading-snug">{h.title} <span style={after(300)} className="inline-block animate-rise text-amber-300">{h.accent}</span></h1>
+          <p style={after(100)} className="mt-5 max-w-xl animate-rise text-base leading-relaxed text-teal-50/80 sm:text-lg">{h.text}</p>
+          <div style={after(150)} className="mt-8 grid animate-rise gap-3 sm:flex">
+            {user
+              ? <Link to={landing(user.role)} className={solid}>{words.dashboard}<Nudge /></Link>
+              : <button type="button" onClick={() => openAuth("register")} className={solid}>{t("Register your business")}<Nudge /></button>}
+            <Link to="/how-it-works" className={`${big} border border-white/40 text-white hover:bg-white/10`}>{words.howNav}</Link>
+          </div>
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-teal-50/80">
+            {h.points.map((p, i) => { const Icon = POINT_ICONS[i]; return <li key={i} style={after(350 + i * 100)} className="flex animate-rise items-center gap-2"><Icon aria-hidden className="size-4 text-amber-300" />{p}</li>; })}
+          </ul>
         </div>
-        <div className="flex justify-center max-md:order-first"><div className="w-40 sm:w-56 md:w-full md:max-w-md"><Motif /></div></div>
-      </div>
-      <Section tone title={words.flow} text={words.flowText}><Flow /><p className="mt-5 text-sm text-stone-600">{rich(words.support)}</p></Section>
-      <Section title={words.manage} text={words.manageText}>
-        <div className="space-y-12">
-          {NAV.map((g) => (
-            <div key={g.label}>
-              <h3 className="text-lg font-semibold">{t(g.label)}</h3>
-              <p className="mt-1 mb-4 text-sm text-stone-600">{GROUPS[g.label][language === "gu" ? 1 : 0]}</p>
-              <Cards items={g.items.filter((i) => TOPICS[i.to])} />
+
+        <div style={after(150)} className="w-full max-w-xl animate-enter-right justify-self-center lg:justify-self-end">
+          <div className="rounded-2xl bg-white p-5 text-stone-900 shadow-xl shadow-black/20 sm:p-7">
+            <div className="flex items-center gap-4">
+              <LiveStitch live className="w-28 sm:w-40" />
+              <div><h2 className="text-lg font-semibold">{h.cardTitle}</h2><p className="mt-1 text-sm leading-relaxed text-stone-600">{h.cardText}</p></div>
             </div>
-          ))}
+            <ol className="relative mt-6 space-y-2 before:absolute before:top-6 before:bottom-6 before:left-[26px] before:origin-top before:animate-grow-down before:border-l-2 before:border-dashed before:border-teal-200 before:[animation-delay:400ms]">
+              {STEPS.map((path, i) => {
+                const s = screenOf(path), Icon = s.icon;
+                return (
+                  <li key={path} style={after(350 + i * 120)} className="relative animate-rise">
+                    <span aria-hidden="true" style={after(1500 + i * 1800)} className="absolute inset-0 animate-step rounded-xl border border-teal-200 bg-teal-50 opacity-0" />
+                    <Link to={`/features/${slug(path)}`} className="group relative flex items-center gap-3 rounded-xl border border-transparent p-2 transition hover:border-teal-200 hover:bg-teal-50">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-teal-700 text-white ring-4 ring-white"><Icon aria-hidden className="size-4" /></span>
+                      <span className="min-w-0 flex-1 font-medium">{t(s.label)}</span>
+                      <ArrowRight aria-hidden className="size-4 text-stone-300 transition group-hover:translate-x-0.5 group-hover:text-teal-700" />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
+            <Link to="/features" className="link group mt-4 inline-flex items-center gap-1.5 px-2 text-sm">{words.see}<Nudge /></Link>
+          </div>
         </div>
-      </Section>
-      <Section tone title={words.who}>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">{words.roles.map(([role, text]) => <div key={role} className="rounded-xl border border-stone-200 bg-white p-5"><p className="font-semibold">{role}</p><p className="mt-1.5 text-sm leading-relaxed text-stone-600">{text}</p></div>)}</div>
-      </Section>
-      <Section title={words.faq}>
-        <div className="max-w-[1600px] divide-y divide-stone-200 rounded-xl border border-stone-200">{words.questions.map(([q, a]) => <details key={q} className="px-5 py-4"><summary className="cursor-pointer font-medium">{q}</summary><p className="mt-2 text-sm text-stone-600">{a}</p></details>)}</div>
-      </Section>
-      {!user && (
-        <div className="bg-teal-900 px-5 py-14 text-center text-white">
-          <h2 className="text-2xl font-semibold">{words.ready}</h2>
-          <p className="mx-auto mt-2 max-w-md text-teal-100">{words.readyText}</p>
-          <Button size="lg" variant="secondary" className="mt-6" onClick={() => openAuth("register")}>{t("Register your business")}</Button>
-        </div>
-      )}
-    </div>
+      </div>
+    </section>
   );
+}
+
+// The front page of the website
+export default function Home() {
+  const { t, language } = useSite();
+  const ribbon = SCREENS.filter((s) => !s.hidden).map((s) => [s.icon, t(s.label)]);
+  return <div lang={language} className="hero"><Hero /><Ribbon items={ribbon} /><HomeSections /></div>;
 }

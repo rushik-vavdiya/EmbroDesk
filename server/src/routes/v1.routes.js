@@ -17,6 +17,7 @@ import qualityRoutes from "../modules/quality/quality.routes.js";
 import challanRoutes, { fabricRoutes } from "../modules/challan/challan.routes.js";
 import subcontractRoutes from "../modules/subcontract/subcontract.routes.js";
 import designRoutes, { publicDesignRoutes } from "../modules/design/design.routes.js";
+import contactRoutes from "../modules/contact/contact.routes.js";
 import costingRoutes from "../modules/costing/costing.routes.js";
 import inventoryRoutes, { purchaseRoutes } from "../modules/inventory/inventory.routes.js";
 import { accountRoutes, expenseRoutes, invoiceRoutes, loanRoutes, paymentRoutes } from "../modules/finance/finance.routes.js";
@@ -38,6 +39,7 @@ router.use("/auth", authRoutes);
 router.use("/users", userRoutes);
 router.use("/admin", adminRoutes);
 router.use("/public/designs", publicDesignRoutes);
+router.use("/public/contact", contactRoutes);
 router.use("/ingest/v1", ingestRoutes);
 
 // Everything below: logged in, working for one business, safe against double submits

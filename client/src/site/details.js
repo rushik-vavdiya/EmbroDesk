@@ -3,9 +3,6 @@
 const about = (en, gu) => ({ en: { give: en[0], get: en[1], benefit: en[2], when: en[3], goes: en[4] }, gu: { give: gu[0], get: gu[1], benefit: gu[2], when: gu[3], goes: gu[4] } });
 
 export const DETAILS = {
-  "/manage": about(
-    ["Nothing extra. It is built from the records already in the system.", "Income, cost, profit, today's work, and a short way into every part of the business.", "You can run the unit from one simple screen.", "Every morning, and whenever you need to add a bill, order or payment.", "The figures come from invoices, expenses, production and dues."],
-    ["વધારાનું કંઈ નહીં. સિસ્ટમમાં પહેલેથી રહેલી નોંધમાંથી પોતે બને છે.", "આવક, ખર્ચ, નફો, આજનું કામ, અને ધંધાના દરેક ભાગમાં ટૂંકો રસ્તો.", "એક સહેલી સ્ક્રીનથી કારખાનું ચલાવી શકો.", "રોજ સવારે, અને જ્યારે બિલ, ઑર્ડર કે પેમેન્ટ ઉમેરવું હોય.", "આંકડા ઇનવૉઇસ, ખર્ચ, પ્રોડક્શન અને ઉઘરાણીમાંથી આવે છે."]),
   "/money": about(
     ["An expense, a sales bill or other money received.", "Expense total, spending by category, every expense by date, income and profit for the period.", "Daily money work stays on one short screen.", "Every day, when a bill is paid or money comes in.", "Expenses, invoices and the profit figure."],
     ["ખર્ચ, વેચાણ બિલ કે બીજા મળેલા પૈસા.", "સમયનો કુલ ખર્ચ, વર્ગ પ્રમાણે ખર્ચ, તારીખ પ્રમાણે દરેક ખર્ચ, આવક અને નફો.", "રોજનું પૈસાનું કામ એક નાની સ્ક્રીન પર રહે.", "રોજ, જ્યારે બિલ ચૂકવાય કે પૈસા આવે.", "ખર્ચ, ઇનવૉઇસ અને નફાના આંકડામાં."]),

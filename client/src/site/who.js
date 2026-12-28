@@ -5,7 +5,7 @@ import { NAV } from "../config/nav.js";
 import { ROLES, roleLabel } from "../config/roles.js";
 
 // What "working on it" means where it is not adding a record. null: the screen is only for reading.
-const WORK = { "/manage": null, "/money": "create", "/profit": null, "/dashboard": null, "/bills": null, "/dues": null, "/reports": null, "/activity": null, "/floor": "edit", "/settings": "edit" };
+const WORK = { "/money": "create", "/profit": null, "/dashboard": null, "/bills": null, "/dues": null, "/reports": null, "/activity": null, "/floor": "edit", "/settings": "edit" };
 
 export function whoWhere(path) {
   const group = NAV.find((g) => g.items.some((i) => i.to === path)), item = group?.items.find((i) => i.to === path);

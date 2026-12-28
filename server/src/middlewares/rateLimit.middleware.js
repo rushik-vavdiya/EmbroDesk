@@ -44,6 +44,15 @@ export const publicLimiter = rateLimit({
   legacyHeaders: false,
   message: limitMessage("Too many requests. Please slow down."),
 });
+// The website's contact form
+export const contactLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  skip,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: limitMessage("Too many requests. Please try again later."),
+});
 export const ingestLimiter = rateLimit({
   windowMs: 60 * 1000,
   limit: 1200,

@@ -10,19 +10,24 @@ import MoneySummary from "./dashboard/MoneySummary.jsx";
 import ProductionDetails from "./dashboard/ProductionDetails.jsx";
 
 const Goal = ({ label, value, target, num }) => (target > 0 ? <div className="mt-3"><div className="flex justify-between text-xs text-stone-500"><span>{label}</span><span className="tabular-nums">{num(value)} / {num(target)}</span></div><div className="mt-1 h-1.5 rounded-full bg-stone-200" role="progressbar" aria-label={label} aria-valuenow={Math.round((value / target) * 100)}><div className="h-full rounded-full bg-teal-700" style={{ width: `${Math.min(100, (value / target) * 100)}%` }} /></div></div> : null);
+const Part = ({ title, children }) => (
+  <section className="space-y-4">
+    <h2 className="flex items-center gap-3 text-lg font-semibold">{title}<span aria-hidden="true" className="flex-1 border-t border-stone-200" /></h2>
+    {children}
+  </section>
+);
 export default function Dashboard() {
   const { t, num, money, date, code, user, can } = useErp(), [from, to, period] = usePeriod("month"), [branchId, branch] = useBranch(), q = useApi("/dashboard", { from, to, branchId });
   const day = (d) => date(d).replace(/,?\s?\d{4}$/, ""), month = (m) => date(`${m}-01`).replace(/^\d+\s/, "");
   return (
     <>
-      <PageHeader title={t("Dashboard")} subtitle={t("Welcome, {{name}}", { name: user.name.split(" ")[0] })}>
-        <Link className="link text-sm" to="/manage">{t("Manage")}</Link>
+      <PageHeader title={t("Overview")} subtitle={t("Welcome, {{name}}", { name: user.name.split(" ")[0] })}>
         {can("accounts") && <Link className="link text-sm" to={`/profit?from=${from}&to=${to}`}>{t("Profit and income")}</Link>}
         {branch}{period}
       </PageHeader>
       <Load q={q} rows={10}>{(d) => (
-        <div className="space-y-5">
-          {d.money && <MoneySummary money_={d.money} from={from} to={to} />}
+        <div className="space-y-8">
+          <Part title={t("Key numbers")}>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
             {d.production && <Stat label={t("Pieces today")} value={num(d.production.today.pieces)} hint={`${num(d.production.today.machineStitches)} ${t("machine stitches")}`} to="/production" />}
             {d.production && <Stat label={t("Pieces in this period")} value={num(d.production.period.pieces)} hint={`${num(d.production.period.rejects)} ${t("rejected")}`} />}
@@ -32,21 +37,32 @@ export default function Dashboard() {
             {d.dues && <Stat label={t("To receive")} value={money(d.dues.receivable, 0)} hint={d.dues.overdue ? `${money(d.dues.overdue, 0)} ${t("overdue")}` : t("Nothing overdue")} tone={d.dues.overdue ? "bad" : undefined} to="/dues" />}
             {d.dues && <Stat label={t("To pay")} value={money(d.dues.payable, 0)} to="/dues?type=payable" />}
           </div>
-          {d.production && <ProductionDetails work={d.production.work} />}
-          <div className="grid gap-5 xl:grid-cols-3">
-            {d.production && <Chart className="xl:col-span-2" title={t("Good pieces per day")} data={d.production.daily} x="day" labelOf={day} series={[{ key: "pieces", name: "Good pieces" }]} format={num} target={d.production.targets.dailyPieces} />}
-            {d.production && <Panel title={t("This period")}><Table rows={[["Good pieces", d.production.period.pieces], ["Rejects", d.production.period.rejects], ["Stitches", d.production.period.stitches], ["Machine stitches", d.production.period.machineStitches]].map(([a, b]) => ({ _id: a, a: t(a), b: num(b) }))} columns={[{ key: "a", label: "" }, { key: "b", label: "", right: true }]} />{d.production.month && <><Goal label={t("Pieces today")} value={d.production.today.pieces} target={d.production.targets.dailyPieces} num={num} /><Goal label={t("Machine stitches this month")} value={d.production.month.machineStitches} target={d.production.targets.monthlyStitches} num={num} /></>}</Panel>}
-          </div>
+          </Part>
+          <Part title={t("Charts")}>
           {d.money && <Chart title={t("Sales, cost and profit by month")} data={d.money.months.map((m) => ({ ...m, cost: m.revenue - m.net }))} x="month" labelOf={month} kind="line" money format={(v) => money(v, 0)} series={[{ key: "revenue", name: "Sales" }, { key: "cost", name: "All costs" }, { key: "net", name: "Net profit" }]} />}
-          {can("expenses") && <RecentBills from={from} to={to} />}
-          <div className="grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
+            <div className="grid items-start gap-5 lg:grid-cols-2 xl:grid-cols-3">
+            {d.production && <Chart title={t("Good pieces per day")} data={d.production.daily} x="day" labelOf={day} series={[{ key: "pieces", name: "Good pieces" }]} format={num} target={d.production.targets.dailyPieces} />}
+            {d.money && <Chart title={t("Where the money was spent")} data={d.money.costs.slice(0, 8)} x="name" labelOf={code} kind="rank" money series={[{ key: "amount", name: "Amount", color: 1 }]} format={(v) => money(v, 0)} />}
+            {d.dues?.top && <Chart title={t("Who owes you the most")} data={d.dues.top} x="name" kind="rank" money series={[{ key: "total", name: "Amount", color: 2 }]} format={(v) => money(v, 0)} />}
+            {d.machines && <Chart title={t("Machines by status")} data={Object.entries(d.machines.by).map(([status, count]) => ({ status, count }))} x="status" labelOf={code} kind="rank" series={[{ key: "count", name: "Machines" }]} format={num} />}
+            {d.machines?.top && <Chart title={t("Best machines by stitches")} data={d.machines.top} x="name" kind="rank" series={[{ key: "stitches", name: "Stitches" }]} format={num} />}
+            {d.topOperators && <Chart title={t("Best operators by stitches")} data={d.topOperators} x="name" kind="rank" series={[{ key: "stitches", name: "Stitches", color: 2 }]} format={num} />}
             {d.orders && <Chart title={t("Orders by stage")} data={d.orders.stages} x="stage" labelOf={code} kind="rank" series={[{ key: "count", name: "Orders" }]} format={num} />}
-            {d.orders && <Panel title={t("Due next")} flush><Table rows={d.orders.due} empty="No orders with a due date" columns={[{ key: "number", label: "Order", render: (o) => <Link className="link" to={`/orders/${o._id}`}>{o.number}</Link> }, { key: "party", label: "Customer" }, { key: "dueDay", label: "Due", render: (o) => <span className={o.dueDay < d.today ? "font-medium text-red-700" : ""}>{date(o.dueDay)}</span> }, { key: "stage", label: "Stage", render: (o) => <Badge value={o.stage} /> }]} /></Panel>}
-            {d.machines?.downtime && <Chart title={t("Why machines stood still (minutes)")} data={d.machines.downtime} x="reason" labelOf={code} kind="rank" series={[{ key: "minutes", name: "Minutes", color: 1 }]} format={num} />}
             {d.topCustomers && <Chart title={t("Top customers")} data={d.topCustomers} x="name" kind="rank" money series={[{ key: "total", name: "Sales" }]} format={(v) => money(v, 0)} />}
+            {d.machines?.downtime && <Chart title={t("Why machines stood still (minutes)")} data={d.machines.downtime} x="reason" labelOf={code} kind="rank" series={[{ key: "minutes", name: "Minutes", color: 1 }]} format={num} />}
+            </div>
+          </Part>
+          <Part title={t("Needs your attention")}>
+            <div className="grid items-start gap-5 lg:grid-cols-2 xl:grid-cols-3">
+            {d.orders && <Panel title={t("Due next")} flush><Table rows={d.orders.due} empty="No orders with a due date" columns={[{ key: "number", label: "Order", render: (o) => <Link className="link" to={`/orders/${o._id}`}>{o.number}</Link> }, { key: "party", label: "Customer" }, { key: "dueDay", label: "Due", render: (o) => <span className={o.dueDay < d.today ? "font-medium text-red-700" : ""}>{date(o.dueDay)}</span> }, { key: "stage", label: "Stage", render: (o) => <Badge value={o.stage} /> }]} /></Panel>}
             {d.lowStock && <Panel title={t("Low stock")} flush>{d.lowStock.length ? <Table rows={d.lowStock} columns={[{ key: "name", label: "Item", render: (i) => <Link className="link" to={`/inventory/${i._id}`}>{i.name}</Link> }, { key: "qty", label: "In stock", right: true, render: (i) => <span className="inline-flex items-center gap-1"><AlertTriangle className="size-3.5 text-amber-600" />{num(i.qty)} {i.unit}</span> }, { key: "minStock", label: "Minimum stock", right: true, render: (i) => num(i.minStock) }]} /> : <Empty title="Everything is above its minimum" />}</Panel>}
             {d.activity && <Panel title={t("Recent activity")} flush className="lg:col-span-2 xl:col-span-1"><ul className="divide-y divide-stone-100">{d.activity.map((a) => <li key={a._id} className="px-4 py-2.5 text-sm"><b className="font-medium">{a.userName || t("System")}</b> · {code(a.action)} · {a.label || code(a.entity)}<span className="block text-xs text-stone-500">{date(a.createdAt, true)}</span></li>)}</ul></Panel>}
-          </div>
+            </div>
+          </Part>
+          {d.money && <Part title={t("Money in detail")}><MoneySummary money_={d.money} from={from} to={to} />{can("expenses") && <RecentBills from={from} to={to} />}</Part>}
+          {d.production && <Part title={t("Production in detail")}><ProductionDetails work={d.production.work} />
+            {d.production && <Panel title={t("This period")}><Table rows={[["Good pieces", d.production.period.pieces], ["Rejects", d.production.period.rejects], ["Stitches", d.production.period.stitches], ["Machine stitches", d.production.period.machineStitches]].map(([a, b]) => ({ _id: a, a: t(a), b: num(b) }))} columns={[{ key: "a", label: "" }, { key: "b", label: "", right: true }]} />{d.production.month && <><Goal label={t("Pieces today")} value={d.production.today.pieces} target={d.production.targets.dailyPieces} num={num} /><Goal label={t("Machine stitches this month")} value={d.production.month.machineStitches} target={d.production.targets.monthlyStitches} num={num} /></>}</Panel>}
+          </Part>}
         </div>
       )}</Load>
     </>

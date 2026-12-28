@@ -21,6 +21,25 @@
   @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
   @keyframes pop-in { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: none; } }
   @keyframes slide-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+
+  /* Home page hero */
+  --animate-rise: rise 350ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-enter-right: enter-right 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-drift: drift 14s ease-in-out infinite alternate;
+  --animate-grow-down: grow-down 1200ms ease-out both;
+  --animate-ribbon: ribbon 45s linear infinite;
+  --animate-step: step 9s ease-in-out infinite backwards;
+  --animate-thread: thread 1.6s linear infinite;
+  --animate-bounce-in: bounce-in 350ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes enter-right { from { opacity: 0; transform: translateX(40px) scale(0.97); } to { opacity: 1; transform: none; } }
+  @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-80px, 60px) scale(1.2); } }
+  @keyframes grow-down { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes ribbon { to { transform: translateX(-50%); } }
+  @keyframes step { 0%, 22%, 100% { opacity: 0; } 4%, 18% { opacity: 1; } }
+  @keyframes thread { to { transform: translateX(-24px); } }
+  @keyframes bounce-in { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }
 }
 
 /* Chart colours: validated for colour-blind readers, always used in this order */
@@ -43,7 +62,13 @@ body { @apply bg-stone-50 text-stone-900 antialiased; font-feature-settings: "cv
   .link { @apply font-medium text-teal-800 underline-offset-2 hover:underline; }
 }
 
+/* Questions slide open where the browser can; elsewhere they open at once */
+:root { interpolate-size: allow-keywords; }
+.smooth::details-content { block-size: 0; overflow: hidden; transition: block-size 320ms ease, content-visibility 320ms allow-discrete; }
+.smooth[open]::details-content { block-size: auto; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+  .hero *, .hero *::before, .hero *::after { animation: none !important; }
 }
 @media print { .no-print { display: none !important; } }

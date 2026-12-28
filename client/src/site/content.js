@@ -3,11 +3,6 @@
 const topic = (en, gu) => ({ en: { what: en[0], steps: en.slice(1) }, gu: { what: gu[0], steps: gu.slice(1) } });
 
 export const TOPICS = {
-  "/manage": topic(
-    ["The simple home. See income, cost and profit, then open the work you need.",
-      "Open {Manage} after you log in.", "Choose the period at the top.", "Read income, cost and profit.", "Use {Quick actions} to add an order, bill, payment or expense.", "Open a group such as {Work} or {Money} to manage that part."],
-    ["સહેલું ઘર. આવક, ખર્ચ અને નફો જુઓ, પછી જોઈતું કામ ખોલો.",
-      "લૉગ ઇન પછી {Manage} ખોલો.", "ઉપરથી સમય પસંદ કરો.", "આવક, ખર્ચ અને નફો વાંચો.", "ઑર્ડર, બિલ, પેમેન્ટ કે ખર્ચ ઉમેરવા {Quick actions} વાપરો.", "તે ભાગ સંભાળવા {Work} કે {Money} જેવું જૂથ ખોલો."]),
   "/money": topic(
     ["Add expenses and income, and see where the money went.",
       "Open {Income and expenses}.", "Click {Add expense}, choose what it was for, type the amount and {Save}.", "Choose the period with the buttons at the top.", "Under {Spent by category}, tap a category to see its entries.", "Click {Add income} for a sales bill or other money received."],
@@ -208,22 +203,17 @@ export const TOPICS = {
 export const slug = (path) => path.slice(1);
 
 // One line about each menu group: [English, Gujarati]
-export const GROUPS = {
-  Overview: ["Manage daily work, see profit, and give operators a simple screen.", "રોજનું કામ સંભાળો, નફો જુઓ, અને ઓપરેટરને સહેલી સ્ક્રીન આપો."],
-  Sales: ["Customers, prices, quotations and orders.", "ગ્રાહક, ભાવ, ક્વોટેશન અને ઓર્ડર."],
-  Design: ["Make embroidery designs and know what each piece costs.", "એમ્બ્રોઇડરી ડિઝાઇન બનાવો અને દરેક પીસનો ખર્ચ જાણો."],
-  Production: ["Plan machines, record pieces, check quality and send goods.", "મશીનનું પ્લાનિંગ, પીસની નોંધ, ક્વોલિટી તપાસ અને માલ મોકલવો."],
-  Machines: ["Keep every machine working and serviced on time.", "દરેક મશીન ચાલુ રાખો અને સમયસર સર્વિસ કરો."],
-  Stock: ["Thread, fabric and other material: buy, store and use.", "દોરા, કાપડ અને બીજો માલ: ખરીદો, રાખો અને વાપરો."],
-  Money: ["Bills, payments, dues, expenses, loans and profit.", "બિલ, પેમેન્ટ, ઉઘરાણી, ખર્ચ, લોન અને નફો."],
-  People: ["Workers, attendance, leave, advances and salary.", "કારીગર, હાજરી, રજા, ઉપાડ અને પગાર."],
-  Office: ["Reports, who changed what, and all settings.", "રિપોર્ટ, કોણે શું બદલ્યું, અને બધા સેટિંગ."],
-};
-
 export const TEXT = {
   en: {
-    home: "Home", features: "Features", howNav: "How it works", dashboard: "My pages",
-    heroTitle: "Run your embroidery unit from one place", heroText: "Orders, machines, designs, stock, bills, salary and profit. Simple screens in English, Gujarati and Hindi.", see: "See all features",
+    home: "Home", features: "Features", howNav: "How it works", aboutNav: "About", faqNav: "FAQ", contactNav: "Contact", dashboard: "My pages",
+    see: "See all features",
+    hero: {
+      badge: "Made for embroidery factories",
+      title: "Run your embroidery factory", accent: "from one place",
+      text: "Orders, designs, machines, stock, bills, salary and profit, all on simple screens your whole team can use.",
+      points: ["English, ગુજરાતી, हिन्दी", "Phone, tablet and computer", "Your records stay private"],
+      cardTitle: "One job, start to finish", cardText: "Write each detail once. The next step picks it up.",
+    },
     manage: "Everything you manage", manageText: "Choose any part to read what it does and how to use it.",
     flow: "How work flows", flowText: "You type things once. Each step fills in the next one.", support: "Around this, keep your {Parties}, {Machines}, {Inventory} and {Employees} up to date.",
     who: "Who uses it",
@@ -235,8 +225,15 @@ export const TEXT = {
     howTitle: "How the system works", howText: "Follow one job from the design to the money.",
   },
   gu: {
-    home: "હોમ", features: "સુવિધાઓ", howNav: "કેવી રીતે કામ કરે", dashboard: "મારા પેજ",
-    heroTitle: "તમારું એમ્બ્રોઇડરી કારખાનું એક જ જગ્યાએથી ચલાવો", heroText: "ઓર્ડર, મશીન, ડિઝાઇન, સ્ટોક, બિલ, પગાર અને નફો. અંગ્રેજી, ગુજરાતી અને હિન્દીમાં સહેલી સ્ક્રીન.", see: "બધી સુવિધાઓ જુઓ",
+    home: "હોમ", features: "સુવિધાઓ", howNav: "કેવી રીતે કામ કરે", aboutNav: "અમારા વિશે", faqNav: "પ્રશ્નો", contactNav: "સંપર્ક", dashboard: "મારા પેજ",
+    see: "બધી સુવિધાઓ જુઓ",
+    hero: {
+      badge: "એમ્બ્રોઇડરી કારખાના માટે બનાવેલું",
+      title: "તમારું એમ્બ્રોઇડરી કારખાનું", accent: "એક જ જગ્યાએથી ચલાવો",
+      text: "ઓર્ડર, ડિઝાઇન, મશીન, સ્ટોક, બિલ, પગાર અને નફો, સહેલી સ્ક્રીન પર જે તમારી આખી ટીમ વાપરી શકે.",
+      points: ["English, ગુજરાતી, हिन्दी", "મોબાઇલ, ટેબ્લેટ અને કમ્પ્યુટર", "તમારી માહિતી ખાનગી રહે"],
+      cardTitle: "એક કામ, શરૂથી અંત સુધી", cardText: "દરેક વિગત એક વાર લખો. આગળનું પગલું તે લઈ લે.",
+    },
     manage: "તમે શું શું સંભાળી શકો", manageText: "કોઈ પણ ભાગ પસંદ કરો અને જાણો કે તે શું કરે છે અને કેવી રીતે વાપરવો.",
     flow: "કામ કેવી રીતે આગળ વધે છે", flowText: "માહિતી એક જ વાર લખો. દરેક પગલું આગળનું પગલું ભરે છે.", support: "સાથે સાથે {Parties}, {Machines}, {Inventory} અને {Employees} ની માહિતી સાચી રાખો.",
     who: "કોણ વાપરે",

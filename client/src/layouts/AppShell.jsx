@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Bell, CircleHelp, Languages, LogOut, Menu as MenuIcon, PanelLeftClose, PanelLeftOpen, ChevronDown, Search, UserRound, X } from "lucide-react";
+import { Bell, CircleHelp, Languages, LogOut, Menu as MenuIcon, Search, UserRound, X } from "lucide-react";
 import toast from "react-hot-toast";
 import Avatar from "../components/Avatar.jsx";
 import RoleBadge from "../components/RoleBadge.jsx";
@@ -9,7 +9,7 @@ import { PageLoader } from "../components/Spinner.jsx";
 import { Problem, Empty, Skeleton } from "../components/ui/index.jsx";
 import ErrorBoundary from "../components/ErrorBoundary.jsx";
 import { APP_NAME } from "../config/app.js";
-import { ADMIN_NAV, NAV } from "../config/nav.js";
+import { ADMIN_NAV, menuSections } from "../config/nav.js";
 import { ROLES } from "../config/roles.js";
 import { useAuth } from "../context/AuthContext.js";
 import { useErp } from "../context/BusinessProvider.jsx";
@@ -17,9 +17,12 @@ import { LANGUAGE_NAMES } from "../lib/i18n.js";
 import { updateProfile } from "../api/auth.api.js";
 import { send, useApi } from "../store/index.js";
 import SetPassword from "../pages/SetPassword.jsx";
-import PageGuide from "./PageGuide.jsx";
-import MegaMenu from "../site/MegaMenu.jsx";
-import { setView, useView } from "../lib/view.js";
+import Drawer from "../components/ui/Drawer.jsx";
+import { HeaderMenus, HeaderMenusMobile } from "../site/HeaderMenus.jsx";
+import { Mark, siteLinks } from "./SiteHeader.jsx";
+import { TOPICS } from "../site/content.js";
+import { GuideBody } from "../site/Guide.jsx";
+import { useSite } from "../site/shared.jsx";
 
 const useAway = (open, close) => {
   const ref = useRef(null);
@@ -34,90 +37,77 @@ const useAway = (open, close) => {
 const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { /* private mode */ } };
 
 export default function AppShell() {
-  const { user } = useAuth(), erp = useErp(), { t } = useTranslation(), { pathname } = useLocation(), view = useView();
-  const [drawer, setDrawer] = useState(false), [small, setSmall] = useState(store("menu") === "small"), admin = user.role === ROLES.SUPER_ADMIN;
-  useEffect(() => { setDrawer(false); window.scrollTo(0, 0); }, [pathname]);
+  const { user } = useAuth(), erp = useErp(), { pathname } = useLocation();
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   if (user.mustChangePassword) return <SetPassword />;
   if (erp.loading) return <PageLoader />;
-  if (!admin && erp.error && !erp.business) return <div className="pt-20"><Problem error={erp.error} onRetry={erp.refetch} /></div>;
-  const groups = admin ? ADMIN_NAV : NAV.map((g) => ({ ...g, items: g.items.filter((i) => !i.module || erp.can(i.module, i.action)) })).filter((g) => g.items.length);
-  const full = pathname.startsWith("/studio/") || pathname === "/operator", website = view === "website" && !admin;
-  const screen = `/${pathname.split("/")[1]}`;
-  const links = (items, compact) => items.map(({ to, label, icon: Icon }) => (
-    <NavLink key={to} to={to} end={to === "/admin"} title={compact ? t(label) : undefined} aria-label={compact ? t(label) : undefined} className={({ isActive }) => `flex min-h-9 items-center gap-2.5 rounded-md px-3 py-1.5 text-sm transition ${compact ? "justify-center" : ""} ${isActive ? "bg-teal-50 font-medium text-teal-900" : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"}`}>
-      {Icon && <Icon className="size-4 shrink-0" />}{!compact && <span className="min-w-0">{t(label)}</span>}
-    </NavLink>
-  ));
-  // `folding` (the slide-out menu): one group open at a time, starting with the current one
-  const menu = (compact, folding) => (
-    <nav aria-label={t("Main menu")} className="flex-1 overflow-y-auto px-2 pb-6">
-      {groups.map((g) => (folding ? (
-        <details key={g.label} name="header-menu" open={g.items.some((i) => i.to === screen)} className="group border-b border-stone-100">
-          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-3 text-sm font-medium">{t(g.label)}<ChevronDown aria-hidden className="size-4 text-stone-400 transition group-open:rotate-180" /></summary>
-          <div className="pb-2">{links(g.items)}</div>
-        </details>
-      ) : (
-        <div key={g.label} className="mt-4 first:mt-1">
-          {compact ? <div className="mx-3 mb-1 border-t border-stone-200 first:hidden" /> : <p className="px-3 pb-1 text-xs font-medium text-stone-400">{t(g.label)}</p>}
-          {links(g.items, compact)}
-        </div>
-      )))}
-    </nav>
-  );
-  const brand = <Link to={admin ? "/admin" : "/"} className="min-w-0 truncate text-sm font-semibold">{erp.business?.name || APP_NAME}</Link>;
+  if (user.role !== ROLES.SUPER_ADMIN && erp.error && !erp.business) return <div className="pt-20"><Problem error={erp.error} onRetry={erp.refetch} /></div>;
+  const full = pathname.startsWith("/studio/") || pathname === "/operator";
   return (
     <div className="min-h-screen">
-      {!full && !website && (
-        <aside className={`no-print fixed inset-y-0 left-0 z-20 hidden flex-col border-r border-stone-200 bg-white lg:flex ${small ? "w-16" : "w-60"}`}>
-          <div className={`flex h-14 items-center gap-2 px-4 ${small ? "justify-center" : "justify-between"}`}>
-            {!small && brand}
-            <button aria-label={t(small ? "Open the menu" : "Make the menu smaller")} onClick={() => { store("menu", small ? "wide" : "small"); setSmall(!small); }} className="rounded-md p-1.5 text-stone-400 hover:bg-stone-100 hover:text-stone-700">{small ? <PanelLeftOpen className="size-4" /> : <PanelLeftClose className="size-4" />}</button>
-          </div>
-          {menu(small)}
-        </aside>
+      <AppHeader />
+      <main className={full ? "" : "mx-auto max-w-[1600px] px-4 py-5 sm:px-6 lg:py-7"}>
+        <ErrorBoundary key={pathname}><Suspense fallback={<Skeleton rows={8} />}><Outlet /></Suspense></ErrorBoundary>
+      </main>
+    </div>
+  );
+}
+
+// The header of every page for a logged-in person, in the app and on the website
+export function AppHeader() {
+  const { user } = useAuth(), erp = useErp(), { t } = useTranslation(), { pathname, search } = useLocation(), { words } = useSite();
+  const [open, setOpen] = useState(false), [help, setHelp] = useState(null), admin = user.role === ROLES.SUPER_ADMIN;
+  useEffect(() => { setOpen(false); setHelp(null); }, [pathname, search]);
+  useEffect(() => {
+    if (!open) return;
+    const esc = (e) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", esc);
+    return () => document.removeEventListener("keydown", esc);
+  }, [open]);
+  // Only what this role may open
+  const groups = admin ? ADMIN_NAV : menuSections(erp.can, user.role);
+  const overview = !admin && erp.can("dashboard") ? "/dashboard" : undefined;
+  const same = (path) => path, topLink = ({ isActive }) => `rounded-lg px-2 py-2 text-sm font-medium whitespace-nowrap xl:px-3 xl:text-[15px] ${isActive ? "bg-teal-50 text-teal-900" : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"}`;
+  const screen = `/${pathname.split("/")[1]}`;
+  return (
+    <>
+  <header className={`no-print sticky top-0 z-20 border-b border-stone-200 bg-white shadow-sm ${pathname.startsWith("/studio/") ? "hidden" : ""}`} onClick={(e) => e.target.closest("a") && setOpen(false)}>
+    <div className="mx-auto flex h-16 max-w-[1600px] items-center gap-2 px-3 sm:px-8 lg:gap-3 xl:gap-6">
+      <Link to={admin ? "/admin" : "/"} className="flex min-w-0 items-center gap-2.5 font-semibold lg:max-w-72"><Mark /><span className="truncate max-sm:hidden">{erp.business?.name || APP_NAME}</span></Link>
+      {!admin && (
+        <nav aria-label={t("Main menu")} className="hidden shrink-0 items-center gap-0.5 lg:flex xl:gap-1">
+          {siteLinks(words).map(([to, label]) => <NavLink key={to} to={to} end className={topLink}>{label}</NavLink>)}
+        </nav>
       )}
-      {drawer && (
-        <div className="fixed inset-0 z-40 lg:hidden">
-          <div className="absolute inset-0 animate-fade-in bg-stone-950/40" onClick={() => setDrawer(false)} />
-          <div className="relative flex h-full w-72 max-w-[85vw] flex-col bg-white shadow-xl">
-            <div className="flex h-14 items-center justify-between px-4">{brand}<button aria-label={t("Close")} onClick={() => setDrawer(false)} className="rounded-md p-2 text-stone-500"><X className="size-5" /></button></div>
-            {menu(false, true)}
-          </div>
-        </div>
-      )}
-      <div className={full || website ? "" : small ? "lg:pl-16" : "lg:pl-60"}>
-        <header className={`no-print sticky top-0 z-10 border-b border-stone-200 bg-white/95 backdrop-blur ${pathname.startsWith("/studio/") ? "hidden" : ""}`}>
-          <div className="relative">
-          <div className={`flex items-center gap-2 px-3 sm:px-5 ${website ? "mx-auto h-16 max-w-[1600px] lg:px-8" : "h-14"}`}>
-            <button aria-label={t("Open the menu")} onClick={() => setDrawer(true)} className={`rounded-md p-2 text-stone-600 hover:bg-stone-100 ${full ? "" : "lg:hidden"}`}><MenuIcon className="size-5" /></button>
-            {website && (
-              <>
-                <Link to="/manage" className="mr-2 hidden max-w-56 truncate font-semibold md:block">{erp.business?.name || APP_NAME}</Link>
-                <nav aria-label={t("Main menu")} className="hidden items-center gap-1 lg:flex">
-                  <NavLink to="/manage" className={({ isActive }) => `rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap ${isActive ? "text-teal-800" : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"}`}>{t("Manage")}</NavLink>
-                  {erp.can("invoices") && <NavLink to="/money" className={({ isActive }) => `rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap ${isActive ? "text-teal-800" : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"}`}>{t("Income and expenses")}</NavLink>}
-                  <NavLink to="/start" className={({ isActive }) => `rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap ${isActive ? "text-teal-800" : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"}`}>{t("All pages")}</NavLink>
-                  <MegaMenu label={t("Menu")} groups={groups} />
-                </nav>
-              </>
-            )}
-            {admin ? <span className="flex-1" /> : <GlobalSearch />}
-            <div className={`flex shrink-0 items-center gap-1 sm:gap-2 ${website ? "ml-auto" : ""}`}>
-              {!admin && !website && <Link to={`/features/${pathname.split("/")[1]}`} target="_blank" rel="noopener" aria-label={t("Help for this page")} title={t("Help for this page")} className="rounded-md p-2 text-stone-600 hover:bg-stone-100"><CircleHelp className="size-5" /></Link>}
-              {!admin && <button onClick={() => setView(website ? "dashboard" : "website")} className="shrink-0 rounded-md border border-stone-300 px-2.5 py-1.5 text-xs font-medium hover:border-teal-700">{t(website ? "Dashboard view" : "Website view")}</button>}
-              <LanguageSwitch />
-              {!admin && <Notifications />}
-              <UserMenu />
-            </div>
-          </div>
-          </div>
-          {website && !full && <PageGuide key={screen} groups={groups} />}
-        </header>
-        <main className={full ? "" : `mx-auto px-4 py-5 sm:px-6 lg:px-8 lg:py-7 ${website ? "max-w-[1600px]" : "max-w-[1600px]"}`}>
-          <ErrorBoundary key={pathname}><Suspense fallback={<Skeleton rows={8} />}><Outlet /></Suspense></ErrorBoundary>
-        </main>
+      {admin ? <span className="flex-1" /> : <div className="ml-auto hidden min-w-0 flex-1 justify-end md:flex"><GlobalSearch /></div>}
+      <div className={`flex shrink-0 items-center gap-1 ${admin ? "" : "max-md:ml-auto"}`}>
+        {!admin && TOPICS[screen] && <button type="button" onClick={() => setHelp(screen)} aria-label={t("Help for this page")} title={t("Help for this page")} className="rounded-md p-2 text-stone-600 hover:bg-stone-100"><CircleHelp className="size-5" /></button>}
+        <LanguageSwitch />
+        {!admin && <Notifications />}
+        <UserMenu />
+        <button type="button" aria-label={t(open ? "Close" : "Open the menu")} aria-expanded={open} onClick={() => setOpen(!open)} className="ml-1 flex size-11 shrink-0 items-center justify-center rounded-lg border border-stone-200 lg:hidden">{open ? <X className="size-5" /> : <MenuIcon className="size-5" />}</button>
       </div>
     </div>
+    <div className="hidden bg-teal-800 lg:block"><HeaderMenus label={t("Main menu")} groups={groups} to={same} overview={overview} /></div>
+    {open && (
+      <>
+        <div aria-hidden="true" className="fixed inset-x-0 top-16 bottom-0 h-screen animate-fade-in bg-stone-950/30 lg:hidden" onClick={() => setOpen(false)} />
+        <nav aria-label={t("Main menu")} className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-stone-200 bg-white px-4 py-4 shadow-xl sm:px-8 lg:hidden">
+          {!admin && (
+            <>
+              <div className="mb-3 md:hidden"><GlobalSearch /></div>
+              <div className="grid grid-cols-2 gap-1 sm:grid-cols-3">
+                {siteLinks(words).map(([to, label]) => <NavLink key={to} to={to} end className={({ isActive }) => `block rounded-lg px-3 py-3 font-medium ${isActive ? "bg-teal-50 text-teal-900" : "hover:bg-stone-50"}`}>{label}</NavLink>)}
+              </div>
+            </>
+          )}
+          <HeaderMenusMobile groups={groups} to={same} overview={overview} />
+        </nav>
+      </>
+    )}
+  </header>
+      {help && <Drawer title={words.stepsTitle} onClose={() => setHelp(null)}><div className="px-5 pb-5"><GuideBody path={help} /></div></Drawer>}
+    </>
   );
 }
 

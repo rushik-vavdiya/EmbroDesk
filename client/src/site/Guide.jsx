@@ -46,7 +46,7 @@ export default function Guide({ path, top = "top-20", children }) {
   return (
     <div lang={language} data-guide className="no-print mb-5 xl:order-last xl:mb-0">
       <details className="panel p-4 xl:hidden"><summary className="cursor-pointer text-sm font-semibold">{words.stepsTitle}</summary>{body}</details>
-      <aside className={`panel sticky hidden max-h-[calc(100vh-7rem)] overflow-y-auto p-5 xl:block ${top}`}><h2 className="font-semibold">{words.stepsTitle}</h2>{body}</aside>
+      <aside className={`panel sticky hidden max-h-[calc(100vh-9.5rem)] overflow-y-auto p-5 xl:block ${top}`}><h2 className="font-semibold">{words.stepsTitle}</h2>{body}</aside>
     </div>
   );
 }

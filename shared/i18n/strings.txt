@@ -2203,3 +2203,21 @@ The last 12 months, whatever period is chosen above|છેલ્લા 12 મહ
 Compared with {{from}} to {{to}}|{{from}} થી {{to}} સાથે સરખામણી|{{from}} से {{to}} की तुलना में
 This period and the one before|આ સમય અને આગલો સમય|यह समय और पिछला समय
 Before|આગલા સમયે|पहले
+Home|હોમ|होम
+Staff|સ્ટાફ|स्टाफ़
+Late orders|મોડા ઓર્ડર|देर वाले ऑर्डर
+Topic|વિષય|विषय
+Contact messages|સંપર્ક સંદેશા|संपर्क संदेश
+Messages sent from the website's contact page|વેબસાઇટના સંપર્ક પેજ પરથી આવેલા સંદેશા|वेबसाइट के संपर्क पेज से आए संदेश
+Mark as pending|બાકી તરીકે નોંધો|लंबित चिह्नित करें
+Write a few words in your message|તમારા સંદેશમાં થોડા શબ્દો લખો|अपने संदेश में कुछ शब्द लिखें
+Thank you. We received your message.|આભાર. અમને તમારો સંદેશ મળ્યો છે.|धन्यवाद। हमें आपका संदेश मिल गया है।
+Key numbers|મુખ્ય આંકડા|मुख्य आँकड़े
+Charts|ચાર્ટ|चार्ट
+Needs your attention|ધ્યાન આપવા જેવું|ध्यान देने योग्य
+Money in detail|પૈસાની વિગત|पैसों का ब्योरा
+Production in detail|પ્રોડક્શનની વિગત|उत्पादन का ब्योरा
+Machines by status|સ્થિતિ પ્રમાણે મશીનો|स्थिति के अनुसार मशीनें
+Who owes you the most|સૌથી વધુ બાકી કોની પાસે|सबसे ज़्यादा बकाया किस पर
+Best machines by stitches|સૌથી વધુ ટાંકા વાળાં મશીન|सबसे ज़्यादा टाँके वाली मशीनें
+Best operators by stitches|સૌથી વધુ ટાંકા વાળા ઓપરેટર|सबसे ज़्यादा टाँके वाले ऑपरेटर

@@ -103,6 +103,7 @@ export default function Material() {
             <p className="flex flex-wrap gap-4 text-sm">
               <Link className="link py-1" to="/inventory">{t("Full item list")}</Link>
               <Link className="link py-1" to="/movements">{t("Stock movements")}</Link>
+              <Link className="link py-1" to="/warehouses">{t("Warehouses")}</Link>
               {can("purchases") && <Link className="link py-1" to="/purchases">{t("Purchase orders")}</Link>}
             </p>
           </div>
