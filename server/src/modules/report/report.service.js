@@ -76,8 +76,9 @@ const CASH = { Payment: "customer_and_supplier_payments", Expense: "expenses", S
 export const monthly = async (ctx, r) => {
   const rows = await ledger.sums(ctx, { ...r, by: { month: { $substrBytes: ["$day", 0, 7] }, group: "$lines.group" }, match: { "lines.group": { $in: ["revenue", "direct", "operating", "finance", "tax", "other_income"] } } }), by = new Map();
   for (const x of rows) {
-    const k = x._id.month, a = by.get(k) || { month: k, revenue: 0, direct: 0, operating: 0, other: 0, net: 0 }, net = x.credit - x.debit;
+    const k = x._id.month, a = by.get(k) || { month: k, revenue: 0, direct: 0, operating: 0, other: 0, otherIncome: 0, net: 0 }, net = x.credit - x.debit;
     if (x._id.group === "revenue") a.revenue += net; else if (x._id.group === "direct") a.direct -= net; else if (x._id.group === "operating") a.operating -= net; else a.other -= net;
+    if (x._id.group === "other_income") a.otherIncome += net;
     a.net += net;
     by.set(k, a);
   }

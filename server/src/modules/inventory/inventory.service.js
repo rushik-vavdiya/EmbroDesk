@@ -6,7 +6,8 @@ import { crudService } from "../../core/crud.js";
 import { assertRefs } from "../../core/refs.js";
 import { ObjectId } from "../../core/model.js";
 import * as ledger from "../finance/ledger.service.js";
-import { createBill } from "../finance/invoice.service.js";
+import { cancelBill, createBill } from "../finance/invoice.service.js";
+import { Account } from "../finance/finance.model.js";
 import * as stock from "./stock.service.js";
 import { InventoryItem, InventoryTransaction, PurchaseOrder, StockLevel, Warehouse } from "./inventory.model.js";
 
@@ -33,7 +34,7 @@ const withStock = (ctx, i, have) => {
 export const warehouses = crudService(Warehouse, { sort: "name", search: ["name"], populate: ["branchId"], hooks: {
   beforeArchive: async (ctx, doc) => { if (doc.isDefault || (await StockLevel.exists({ businessId: ctx.businessId, warehouseId: doc._id, qty: { $gt: 0 } }))) throw new ApiError(409, "Move the stock out of this warehouse first"); },
 } });
-export const movements = crudService(InventoryTransaction, { search: ["reason"], filters: ["type", "itemId", "warehouseId", "orderId"], populate: [["itemId", "name code unit"], "warehouseId", ["orderId", "number"]], dateField: "day" });
+export const movements = crudService(InventoryTransaction, { search: ["reason"], filters: ["type", "itemId", "warehouseId", "orderId"], populate: [["itemId", "name code unit"], "warehouseId", ["orderId", "number"], ["machineId", "code name"], ["createdBy", "name"]], dateField: "day" });
 export const levels = (ctx, itemId) => StockLevel.find(ctx.where({ itemId })).populate({ path: "warehouseId", select: "name", match: { businessId: ctx.businessId } }).lean();
 
 export const moveStock = (ctx, d) => inTransaction(async () => {
@@ -53,8 +54,11 @@ export const moveStock = (ctx, d) => inTransaction(async () => {
     doc = await stock.move(ctx, { ...common, type: "adjustment", qty: d.qty, ...(d.qty > 0 && { value: Math.round(d.qty * (d.rate ?? avg)) }) });
     await journal(doc.value > 0 ? [{ code: "stock", debit: doc.value }, { code: "wastage", credit: doc.value }] : [{ code: "wastage", debit: -doc.value }, { code: "stock", credit: -doc.value }], `Stock adjustment: ${d.reason}`);
     await stock.checkLow(ctx, [d.itemId]);
+  } else if (d.type === "purchase") {
+    doc = await buy(ctx, d, common);
   } else if (d.type === "issue") {
-    await stock.issueForJob(ctx, { items: [d], day: d.day, refType: "Stock", refId, orderId: d.orderId, reason: d.reason || "Issued to job" });
+    if (!d.orderId && !d.machineId) throw new ApiError(400, "Choose an order or a machine");
+    await stock.issueForJob(ctx, { items: [d], day: d.day, refType: "Stock", refId, orderId: d.orderId, machineId: d.machineId, reason: d.reason || (d.orderId ? "Issued to job" : undefined) });
     doc = await InventoryTransaction.findOne({ businessId: ctx.businessId, refId });
   } else if (d.type === "return") {
     // Cannot give back more than the job received, and it comes back at the cost it left with
@@ -68,6 +72,37 @@ export const moveStock = (ctx, d) => inTransaction(async () => {
     doc = await stock.move(ctx, { ...common, type: "transfer_in", warehouseId: d.toWarehouseId, qty: d.qty, value: -out.value });
   }
   await audit(ctx, d.type, "InventoryTransaction", null, doc);
+  return doc;
+});
+
+// Stock in, and the money side of it, in one step. Bought stock is not a cost until it is used.
+const buy = async (ctx, d, common) => {
+  if (!ctx.can("purchases", "create")) throw new ApiError(403, "You do not have permission to do this", { code: "FORBIDDEN" });
+  if (!d.accountId === !d.partyId) throw new ApiError(400, "Choose either the account it was paid from, or the supplier it is owed to");
+  if (d.accountId && !ctx.can("payments", "create") && !ctx.can("expenses", "create")) throw new ApiError(403, "You do not have permission to do this", { code: "FORBIDDEN" });
+  if (d.accountId && !(await Account.exists(ctx.where({ _id: d.accountId })))) throw new ApiError(400, "A linked record was not found", { code: "BAD_REFERENCE" });
+  const item = await InventoryItem.findOne(ctx.where({ _id: d.itemId })).lean(), store = await Warehouse.findOne(ctx.where({ _id: d.warehouseId })).lean();
+  const amount = Math.round(d.qty * d.rate), tax = Math.round((amount * (d.taxRate || 0)) / 100), branchId = store.branchId;
+  const doc = await stock.move(ctx, { ...common, type: "receipt", qty: d.qty, value: amount });
+  if (d.partyId) {
+    const bill = await createBill(ctx, { kind: "purchase", partyId: d.partyId, day: d.day, branchId, debit: { code: "stock" }, lines: [{ description: item.name, hsn: item.hsn, qty: d.qty, unit: item.unit, rate: d.rate, amount, taxRate: d.taxRate || 0 }] });
+    doc.billId = bill?._id;
+    await doc.save();
+  } else await ledger.post(ctx, { day: d.day, refType: "Stock", refId: common.refId, branchId, narration: `Bought ${item.name}`, lines: [{ code: "stock", debit: amount }, { code: "gst_input", debit: tax }, { code: "bank", accountId: d.accountId, credit: amount + tax }] });
+  return doc;
+};
+// Undo an entry made by hand. Entries from production or purchase orders are cancelled on their own screens.
+export const reverseMovement = (ctx, id, reason) => inTransaction(async () => {
+  const doc = await InventoryTransaction.findOne(ctx.where({ _id: id }));
+  if (!doc) throw new ApiError(404, "Record not found");
+  if (doc.refType !== "Stock") throw new ApiError(409, "This entry came from another screen. Cancel it there.");
+  if (doc.reversedBy || doc.reversalOf) throw new ApiError(409, "This record is already cancelled");
+  const before = doc.toObject();
+  const bought = await InventoryTransaction.findOne(ctx.where({ refId: doc.refId, billId: { $ne: null } })).lean();
+  if (bought) await cancelBill(ctx, bought.billId, reason); else await ledger.reverse(ctx, "Stock", doc.refId, reason);
+  await stock.reverseMoves(ctx, "Stock", doc.refId, reason);
+  await stock.checkLow(ctx, [doc.itemId]);
+  await audit(ctx, "reverse", "InventoryTransaction", before, await InventoryTransaction.findOne(ctx.where({ _id: id })));
   return doc;
 });
 

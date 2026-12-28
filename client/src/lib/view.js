@@ -12,4 +12,4 @@ export const setView = (next) => {
 };
 export const useView = () => useSyncExternalStore((f) => { listeners.add(f); return () => listeners.delete(f); }, () => view);
 // Where a person lands after login. Operators and the platform admin keep their own screen.
-export const landing = (role) => (view === "website" && !["operator", "super_admin"].includes(role) ? "/start" : homeForRole(role));
+export const landing = (role) => (view === "website" && !["operator", "super_admin"].includes(role) ? "/manage" : homeForRole(role));

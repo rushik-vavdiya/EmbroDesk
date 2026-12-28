@@ -88,3 +88,36 @@ it("warns when stock is low", async () => {
   expect(list.items.find((n) => n.type === "low_stock").message).toBe("Red thread is low: 4 cone left");
   expect((await api.get("/inventory/items?low=true")).items).toHaveLength(1);
 });
+
+it("buys material for cash or on credit, uses it on a machine, and undoes each exactly", async () => {
+  const biz = await newBusiness(), { api } = biz, f = await factory(biz), day = today();
+  const supplier = await api.post("/parties", { name: "Thread House", kinds: ["supplier"], stateCode: "24" });
+  const move = (body, status = 201) => api.post("/inventory/movements", { itemId: f.thread._id, warehouseId: biz.store, day, ...body }, status);
+  const cash = async () => (await api.get("/accounts")).items.find((a) => a._id === biz.cash).balance;
+  const undo = (m, status = 200) => api.post(`/inventory/movements/${m._id}/reverse`, { reason: "Entered by mistake" }, status);
+  const owed = async () => (await api.get(`/parties/${supplier._id}/overview`)).balance.payable;
+
+  await move({ type: "purchase", qty: 2, rate: 10000 }, 400); // neither an account nor a supplier
+  const paid = await move({ type: "purchase", qty: 10, rate: 10000, taxRate: 18, accountId: biz.cash });
+  expect(await stockOf(api, f.thread._id)).toEqual([60, 600000]);
+  expect(await cash()).toBe(-118000);
+  const credit = await move({ type: "purchase", qty: 3, rate: 10001, taxRate: 5, partyId: supplier._id });
+  expect(await owed()).toBe(31503);
+  expect(await materials(api)).toBe(0); // buying is not a cost
+
+  await move({ type: "issue", qty: 1 }, 400); // no order and no machine
+  const used = await move({ type: "issue", qty: 5, machineId: f.machine._id });
+  expect((await stockOf(api, f.thread._id))[0]).toBe(58);
+  expect(await materials(api)).toBeGreaterThan(0);
+  const history = await api.get(`/inventory/movements?itemId=${f.thread._id}`);
+  expect(history.items.find((m) => m._id === used._id)).toMatchObject({ machineId: { name: "Tajima 20 head" }, createdBy: { name: "Owner" } });
+
+  await undo(used);
+  expect(await materials(api)).toBe(0);
+  await undo(used, 409);
+  await undo(paid);
+  await undo(credit);
+  expect(await stockOf(api, f.thread._id)).toEqual([50, 500000]);
+  expect(await cash()).toBe(0);
+  expect(await owed()).toBe(0);
+});

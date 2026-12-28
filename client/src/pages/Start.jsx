@@ -15,12 +15,13 @@ export default function Start() {
   return (
     <div className="space-y-6">
       <header className="panel overflow-hidden">
-        <div className="flex items-center gap-4 p-4 sm:p-6">
+        <div className="flex flex-wrap items-center gap-4 p-4 sm:p-6">
           <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700"><LayoutGrid aria-hidden className="size-6" /></span>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <h1 className="text-2xl font-semibold tracking-tight">{t("What do you want to do?")}</h1>
             <p className="mt-1 truncate text-sm text-stone-600">{business?.name}</p>
           </div>
+          <Link to="/manage" className="inline-flex min-h-10 items-center rounded-md bg-teal-700 px-4 text-sm font-medium text-white hover:bg-teal-800">{t("Open Manage")}</Link>
         </div>
         <div className="flex gap-1 overflow-x-auto border-t border-stone-200 px-2 sm:px-4">{tab("", "All")}{groups.map((g) => tab(g.label, g.label))}</div>
       </header>

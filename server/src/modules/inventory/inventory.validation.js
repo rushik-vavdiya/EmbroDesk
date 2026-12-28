@@ -6,7 +6,9 @@ export const warehouse = z.object({ name, branchId: optId, address: str(300).opt
 export const movement = z.discriminatedUnion("type", [
   z.object({ type: z.literal("opening"), itemId: objectId, warehouseId: objectId, qty: positive, rate: paise, day: dayField }),
   z.object({ type: z.literal("adjustment"), itemId: objectId, warehouseId: objectId, qty: z.number("Enter a number").min(-1e9).max(1e9).refine((v) => v !== 0, "Must not be zero"), rate: paise.optional(), reason: str(300).min(3, "Give a reason"), day: dayField }),
-  z.object({ type: z.literal("issue"), itemId: objectId, warehouseId: objectId, qty: positive, orderId: objectId, reason: str(300).optional(), day: dayField }),
+  z.object({ type: z.literal("issue"), itemId: objectId, warehouseId: objectId, qty: positive, orderId: optId, machineId: optId, reason: str(300).optional(), day: dayField }),
+  // Bought and received at once: paid from an account now, or owed to a supplier
+  z.object({ type: z.literal("purchase"), itemId: objectId, warehouseId: objectId, qty: positive, rate: paise.refine((v) => v > 0, "Must be more than zero"), taxRate: percent.optional(), partyId: optId, accountId: optId, reason: str(300).optional(), day: dayField }),
   z.object({ type: z.literal("return"), itemId: objectId, warehouseId: objectId, qty: positive, orderId: objectId, reason: str(300).optional(), day: dayField }),
   z.object({ type: z.literal("transfer"), itemId: objectId, warehouseId: objectId, toWarehouseId: objectId, qty: positive, reason: str(300).optional(), day: dayField }),
 ], "Invalid data");

@@ -12,6 +12,7 @@ router.use("/warehouses", crudRoutes("inventory", c.warehouses, { create: s.ware
 router.get("/movements", can("inventory"), c.movements.list);
 router.get("/movements/export", can("inventory", "export"), c.movements.export);
 router.post("/movements", can("inventory", "create"), validate(s.movement), c.movements.create);
+router.post("/movements/:id/reverse", can("inventory", "approve"), validate(reason), c.movements.reverse);
 router.get("/items", canAny(["inventory", "view"], ["production", "create"]), c.items.list);
 router.get("/items/:id/levels", can("inventory"), c.levels);
 router.use("/items", crudRoutes("inventory", c.items, { create: s.item, update: s.item.partial() }));

@@ -28,7 +28,7 @@ export const move = async (ctx, { type, itemId, warehouseId, qty, value, ...rest
 export const reverseMoves = async (ctx, refType, refId, reason) => {
   const moves = await InventoryTransaction.find({ businessId: ctx.businessId, refType, refId, reversedBy: null, reversalOf: null });
   for (const m of moves) {
-    const back = await move(ctx, { type: "reversal", itemId: m.itemId, warehouseId: m.warehouseId, qty: -m.qty, value: -m.value, refType, refId, orderId: m.orderId, reason, reversalOf: m._id });
+    const back = await move(ctx, { type: "reversal", itemId: m.itemId, warehouseId: m.warehouseId, qty: -m.qty, value: -m.value, refType, refId, orderId: m.orderId, machineId: m.machineId, reason, reversalOf: m._id });
     m.reversedBy = back._id;
     await m.save();
   }
@@ -39,7 +39,7 @@ export const issueForJob = async (ctx, { items, day, refType, refId, orderId, ma
   let cost = 0;
   for (const i of items) {
     if (!(i.qty > 0)) continue;
-    const t = await move(ctx, { type: "issue", itemId: i.itemId, warehouseId: i.warehouseId, qty: -i.qty, day, refType, refId, orderId, reason });
+    const t = await move(ctx, { type: "issue", itemId: i.itemId, warehouseId: i.warehouseId, qty: -i.qty, day, refType, refId, orderId, machineId, reason });
     cost += -t.value;
   }
   await ledger.post(ctx, { day, refType, refId, narration: reason || "Materials issued", lines: [{ code: "material", orderId, machineId, debit: cost }, { code: "stock", credit: cost }] });

@@ -14,6 +14,7 @@ export const FORMS = {
 
 // What to have ready before a screen, and where to go after it
 export const LINKS = {
+  "/manage": [[], ["/money", "/orders"]], "/money": [["/parties"], ["/profit"]], "/profit": [["/invoices", "/expenses"], ["/accounts"]],
   "/orders": [["/parties", "/designs"], ["/planning"]], "/quotations": [["/parties"], ["/orders"]], "/parties": [[], ["/orders"]], "/rate-cards": [["/parties"], ["/quotations"]],
   "/designs": [["/parties"], ["/orders"]], "/costing": [["/designs"], ["/quotations"]], "/planning": [["/orders", "/machines"], ["/production"]], "/production": [["/orders", "/machines", "/employees"], ["/quality"]],
   "/quality": [["/production"], ["/challans"]], "/subcontract": [["/parties", "/orders"], ["/bills"]], "/challans": [["/quality"], ["/invoices"]], "/fabric": [["/parties"], ["/orders"]],

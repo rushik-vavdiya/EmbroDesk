@@ -5,7 +5,7 @@ export const ADD = {
   "/designs": form("/designs", "New design"), "/costing": ["New cost sheet", "/costing/new"], "/planning": form("/planning", "Plan a job"), "/production": form("/production", "New entry"),
   "/subcontract": form("/subcontract", "Send work out"), "/challans": ["New challan", "/challans/new"], "/fabric": ["Receive fabric", "/challans/new?kind=fabric_in"],
   "/machines": form("/machines", "Add machine"), "/maintenance": form("/maintenance", "Plan maintenance"), "/inventory": form("/inventory", "Add item"), "/movements": form("/movements", "Move stock"),
-  "/purchases": form("/purchases", "New purchase order"), "/warehouses": form("/warehouses", "Add warehouse"), "/invoices": ["New invoice", "/invoices/new"], "/payments": form("/payments", "Record payment"),
+  "/purchases": form("/purchases", "New purchase order"), "/warehouses": form("/warehouses", "Add warehouse"), "/money": ["Add expense", "/money?add=expense"], "/invoices": ["New invoice", "/invoices/new"], "/payments": form("/payments", "Record payment"),
   "/expenses": form("/expenses", "Add expense"), "/loans": form("/loans", "Add loan"), "/accounts": form("/accounts", "New entry"), "/employees": form("/employees", "Add employee"),
   "/leave": form("/leave", "Add leave request"), "/advances": form("/advances", "Give advance"), "/payroll": form("/payroll", "Run a month"), "/attendance": ["Mark a day", "/attendance"],
 };

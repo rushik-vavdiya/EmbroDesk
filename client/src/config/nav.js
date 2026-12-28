@@ -1,9 +1,9 @@
-import { AlertTriangle, BarChart3, Banknote, Boxes, Building2, CalendarClock, CalendarDays, ClipboardCheck, ClipboardList, Cog, Factory, FileText, Handshake, Landmark, LayoutDashboard, LayoutGrid, Palette, Receipt, ReceiptText, ScrollText, Settings, ShoppingCart, Tag, Truck, Users, UserRound, Wallet, Warehouse, Wrench, Calculator, ArrowLeftRight, Shirt, Tablet, PiggyBank, CreditCard, BadgeIndianRupee, Plane } from "lucide-react";
+import { AlertTriangle, BarChart3, Banknote, Boxes, Building2, CalendarClock, CalendarDays, ClipboardCheck, ClipboardList, Cog, Factory, FileText, Handshake, Landmark, LayoutDashboard, LayoutGrid, Palette, Receipt, ReceiptText, ScrollText, Settings, ShoppingCart, Tag, Truck, Users, UserRound, Wallet, Warehouse, Wrench, Calculator, ArrowLeftRight, Shirt, Tablet, PiggyBank, CreditCard, BadgeIndianRupee, Plane, House } from "lucide-react";
 
 // The side menu. A link shows only when the role may see its module.
 export const NAV = [
   { label: "Overview", items: [
-    { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard, module: "dashboard" }, { to: "/floor", label: "Production floor", icon: LayoutGrid, module: "machines" }, { to: "/operator", label: "Operator screen", icon: Tablet, module: "production", action: "create" },
+    { to: "/manage", label: "Manage", icon: House, module: "dashboard" }, { to: "/money", label: "Income and expenses", icon: Wallet, module: "invoices" }, { to: "/profit", label: "Profit and income", icon: Landmark, module: "accounts" }, { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard, module: "dashboard" }, { to: "/floor", label: "Production floor", icon: LayoutGrid, module: "machines" }, { to: "/operator", label: "Operator screen", icon: Tablet, module: "production", action: "create" },
   ] },
   { label: "Sales", items: [
     { to: "/orders", label: "Orders", icon: ClipboardList, module: "orders" }, { to: "/quotations", label: "Enquiries and quotations", icon: FileText, module: "quotations" }, { to: "/parties", label: "Parties", icon: Building2, module: "parties" }, { to: "/rate-cards", label: "Rate cards", icon: Tag, module: "quotations" },
@@ -14,7 +14,7 @@ export const NAV = [
     { to: "/challans", label: "Challans", icon: Truck, module: "challans" }, { to: "/fabric", label: "Customer fabric", icon: Shirt, module: "fabric" },
   ] },
   { label: "Machines", items: [{ to: "/machines", label: "Machines", icon: Cog, module: "machines" }, { to: "/maintenance", label: "Maintenance", icon: Wrench, module: "maintenance" }] },
-  { label: "Stock", items: [{ to: "/inventory", label: "Inventory", icon: Boxes, module: "inventory" }, { to: "/movements", label: "Stock movements", icon: ArrowLeftRight, module: "inventory" }, { to: "/purchases", label: "Purchase orders", icon: ShoppingCart, module: "purchases" }, { to: "/warehouses", label: "Warehouses", icon: Warehouse, module: "inventory" }] },
+  { label: "Stock", items: [{ to: "/materials", label: "Materials", icon: Boxes, module: "inventory" }, { to: "/inventory", label: "Inventory", icon: Boxes, module: "inventory" }, { to: "/movements", label: "Stock movements", icon: ArrowLeftRight, module: "inventory" }, { to: "/purchases", label: "Purchase orders", icon: ShoppingCart, module: "purchases" }, { to: "/warehouses", label: "Warehouses", icon: Warehouse, module: "inventory" }] },
   { label: "Money", items: [
     { to: "/invoices", label: "Invoices", icon: ReceiptText, module: "invoices" }, { to: "/bills", label: "Bills to pay", icon: Receipt, module: "invoices" }, { to: "/payments", label: "Payments", icon: Wallet, module: "payments" }, { to: "/dues", label: "Dues and reminders", icon: AlertTriangle, module: "invoices" }, { to: "/expenses", label: "Expenses", icon: CreditCard, module: "expenses" }, { to: "/loans", label: "Loans", icon: PiggyBank, module: "accounts" }, { to: "/accounts", label: "Accounts and profit", icon: Landmark, module: "accounts" },
   ] },

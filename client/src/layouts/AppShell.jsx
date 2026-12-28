@@ -92,9 +92,11 @@ export default function AppShell() {
             <button aria-label={t("Open the menu")} onClick={() => setDrawer(true)} className={`rounded-md p-2 text-stone-600 hover:bg-stone-100 ${full ? "" : "lg:hidden"}`}><MenuIcon className="size-5" /></button>
             {website && (
               <>
-                <Link to="/start" className="mr-2 hidden max-w-56 truncate font-semibold md:block">{erp.business?.name || APP_NAME}</Link>
+                <Link to="/manage" className="mr-2 hidden max-w-56 truncate font-semibold md:block">{erp.business?.name || APP_NAME}</Link>
                 <nav aria-label={t("Main menu")} className="hidden items-center gap-1 lg:flex">
-                  <NavLink to="/start" className={({ isActive }) => `rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap ${isActive ? "text-teal-800" : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"}`}>{t("My pages")}</NavLink>
+                  <NavLink to="/manage" className={({ isActive }) => `rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap ${isActive ? "text-teal-800" : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"}`}>{t("Manage")}</NavLink>
+                  {erp.can("invoices") && <NavLink to="/money" className={({ isActive }) => `rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap ${isActive ? "text-teal-800" : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"}`}>{t("Income and expenses")}</NavLink>}
+                  <NavLink to="/start" className={({ isActive }) => `rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap ${isActive ? "text-teal-800" : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"}`}>{t("All pages")}</NavLink>
                   <MegaMenu label={t("Menu")} groups={groups} />
                 </nav>
               </>

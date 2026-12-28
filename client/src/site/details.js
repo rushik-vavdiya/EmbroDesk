@@ -3,6 +3,18 @@
 const about = (en, gu) => ({ en: { give: en[0], get: en[1], benefit: en[2], when: en[3], goes: en[4] }, gu: { give: gu[0], get: gu[1], benefit: gu[2], when: gu[3], goes: gu[4] } });
 
 export const DETAILS = {
+  "/manage": about(
+    ["Nothing extra. It is built from the records already in the system.", "Income, cost, profit, today's work, and a short way into every part of the business.", "You can run the unit from one simple screen.", "Every morning, and whenever you need to add a bill, order or payment.", "The figures come from invoices, expenses, production and dues."],
+    ["વધારાનું કંઈ નહીં. સિસ્ટમમાં પહેલેથી રહેલી નોંધમાંથી પોતે બને છે.", "આવક, ખર્ચ, નફો, આજનું કામ, અને ધંધાના દરેક ભાગમાં ટૂંકો રસ્તો.", "એક સહેલી સ્ક્રીનથી કારખાનું ચલાવી શકો.", "રોજ સવારે, અને જ્યારે બિલ, ઑર્ડર કે પેમેન્ટ ઉમેરવું હોય.", "આંકડા ઇનવૉઇસ, ખર્ચ, પ્રોડક્શન અને ઉઘરાણીમાંથી આવે છે."]),
+  "/money": about(
+    ["An expense, a sales bill or other money received.", "Expense total, spending by category, every expense by date, income and profit for the period.", "Daily money work stays on one short screen.", "Every day, when a bill is paid or money comes in.", "Expenses, invoices and the profit figure."],
+    ["ખર્ચ, વેચાણ બિલ કે બીજા મળેલા પૈસા.", "સમયનો કુલ ખર્ચ, વર્ગ પ્રમાણે ખર્ચ, તારીખ પ્રમાણે દરેક ખર્ચ, આવક અને નફો.", "રોજનું પૈસાનું કામ એક નાની સ્ક્રીન પર રહે.", "રોજ, જ્યારે બિલ ચૂકવાય કે પૈસા આવે.", "ખર્ચ, ઇનવૉઇસ અને નફાના આંકડામાં."]),
+  "/materials": about(
+    ["The quantity, and for a purchase the cost and how it was paid.", "Stock of every material, what is running low, and who added or used it.", "Stock and money stay right with very little typing.", "When material arrives, when it is used, and when you count the shelf.", "Stock value, order cost, supplier dues and accounts."],
+    ["જથ્થો, અને ખરીદી હોય તો ભાવ અને ચુકવણી.", "દરેક સામાનનો સ્ટૉક, શું ખૂટે છે, અને કોણે ઉમેર્યું કે વાપર્યું.", "બહુ ઓછું લખીને સ્ટૉક અને પૈસા સાચા રહે.", "સામાન આવે, વપરાય, કે ગણતરી કરો ત્યારે.", "સ્ટૉકની કિંમત, ઑર્ડરનો ખર્ચ, સપ્લાયરના બાકી અને ખાતાંમાં."]),
+  "/profit": about(
+    ["Only the period. The rest is counted from posted bills and recorded costs.", "Income, each cost, profit or loss, cash movement, and money still to collect or pay.", "You know if the unit earned or lost, without waiting for year end.", "At the end of the day, the week or the month.", "It uses invoices, expenses, salary, loans and accounts."],
+    ["ફક્ત સમય. બાકીનું પોસ્ટ થયેલા બિલ અને નોંધાયેલા ખર્ચ પરથી ગણાય.", "આવક, દરેક ખર્ચ, નફો કે ખોટ, રોકડની હેરફેર, અને હજી લેવાના કે આપવાના પૈસા.", "વર્ષ પૂરું થવાની રાહ વગર કારખાનાએ કમાણી કરી કે નુકસાન તે ખબર પડે.", "દિવસ, અઠવાડિયા કે મહિનાના અંતે.", "ઇનવૉઇસ, ખર્ચ, પગાર, લોન અને ખાતાં વપરાય છે."]),
   "/dashboard": about(
     ["Nothing. It is built from the entries made on the other screens.", "Pieces made, machines running, orders due, low stock, profit and money to collect.", "You know the state of the unit in one look, without asking anyone.", "Every morning, and before taking a new order.", "The figures come from orders, production, stock and bills."],
     ["કંઈ નહીં. બીજા પેજ પર થયેલી નોંધમાંથી પોતે બને છે.", "બનેલા પીસ, ચાલુ મશીન, આપવાના ઓર્ડર, ઓછો સ્ટોક, નફો અને લેવાના પૈસા.", "કોઈને પૂછ્યા વગર એક નજરે આખા કારખાનાની ખબર પડે.", "રોજ સવારે, અને નવો ઓર્ડર લેતા પહેલા.", "આંકડા ઓર્ડર, પ્રોડક્શન, સ્ટોક અને બિલમાંથી આવે છે."]),

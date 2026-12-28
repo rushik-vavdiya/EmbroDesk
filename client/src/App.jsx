@@ -24,12 +24,12 @@ const Challans = page(challans), NewChallan = page(challans, "NewChallan"), Chal
 const Accounts = page(() => import("./pages/money/Accounts.jsx")), Reports = page(() => import("./pages/Reports.jsx")), Attendance = page(() => import("./pages/people/Attendance.jsx")), Payroll = page(() => import("./pages/people/Payroll.jsx")), EmployeeDetail = page(() => import("./pages/people/EmployeeDetail.jsx")), ItemDetail = page(() => import("./pages/ItemDetail.jsx"));
 const Activity = page(() => import("./pages/Activity.jsx")), Settings = page(() => import("./pages/settings/Settings.jsx")), Businesses = page(() => import("./pages/admin/Businesses.jsx")), AdminUsers = page(() => import("./pages/admin/AdminUsers.jsx"));
 const Costing = page(() => import("./pages/costing/Costing.jsx")), CostSheet = page(() => import("./pages/costing/CostSheet.jsx")), Designs = page(() => import("./pages/designs/Designs.jsx")), DesignDetail = page(() => import("./pages/designs/DesignDetail.jsx")), Approve = page(() => import("./pages/Approve.jsx"));
-const Start = page(() => import("./pages/Start.jsx"));
+const Start = page(() => import("./pages/Start.jsx")), Manage = page(() => import("./pages/Manage.jsx")), Profit = page(() => import("./pages/Profit.jsx")), Money = page(() => import("./pages/money/Money.jsx")), Material = page(() => import("./pages/Material.jsx"));
 const Studio = page(() => import("./studio/Studio.jsx"));
 const Feature = page(() => import("./site/Feature.jsx")), Features = page(() => import("./site/Website.jsx"), "Features"), HowItWorks = page(() => import("./site/Website.jsx"), "HowItWorks");
 
 const PAGES = [
-  ["/dashboard", "dashboard", Dashboard], ["/floor", "machines", Floor], ["/operator", "production", Operator], ["/planning", "planning", Planning], ["/quality", "quality", Quality], ["/fabric", "fabric", Fabric],
+  ["/manage", "dashboard", Manage], ["/money", "invoices", Money], ["/profit", "accounts", Profit], ["/materials", "inventory", Material], ["/dashboard", "dashboard", Dashboard], ["/floor", "machines", Floor], ["/operator", "production", Operator], ["/planning", "planning", Planning], ["/quality", "quality", Quality], ["/fabric", "fabric", Fabric],
   ["/orders/:id", "orders", OrderDetail], ["/quotations/:id", "quotations", QuotationDetail], ["/parties/:id", "parties", PartyDetail], ["/machines/:id", "machines", MachineDetail],
   ["/challans", "challans", Challans], ["/challans/new", "challans", NewChallan], ["/challans/:id", "challans", ChallanDetail], ["/invoices", "invoices", Invoices], ["/invoices/new", "invoices", NewInvoice], ["/invoices/:id", "invoices", InvoiceDetail], ["/dues", "invoices", Dues],
   ["/accounts", "accounts", Accounts], ["/reports", "reports", Reports], ["/attendance", "attendance", Attendance], ["/payroll", "payroll", Payroll], ["/employees/:id", "employees", EmployeeDetail], ["/inventory/:id", "inventory", ItemDetail],

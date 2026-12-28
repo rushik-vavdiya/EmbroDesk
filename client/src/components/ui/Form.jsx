@@ -1,6 +1,6 @@
 import { useId, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Plus, Trash2, Upload } from "lucide-react";
+import { Camera, Plus, Trash2, Upload } from "lucide-react";
 import toast from "react-hot-toast";
 import Button from "../Button.jsx";
 import Drawer from "./Drawer.jsx";
@@ -70,6 +70,18 @@ export function LibrarySelect({ type, value, onChange, by = "name", id, invalid,
   );
 }
 
+// A phone photo is often over the upload limit: make it smaller before sending it
+const shrink = async (file) => {
+  if (!file.type.startsWith("image/") || file.size <= 4 * 1024 * 1024) return file;
+  try {
+    const image = await createImageBitmap(file), scale = Math.min(1, 2400 / Math.max(image.width, image.height)), canvas = document.createElement("canvas");
+    canvas.width = Math.round(image.width * scale); canvas.height = Math.round(image.height * scale);
+    canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise((done) => canvas.toBlob(done, "image/jpeg", 0.85));
+    return blob ? new File([blob], file.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : file;
+  } catch { return file; }
+};
+
 // Bill photos or PDFs. Each file is uploaded as it is chosen; the form keeps only its id and name.
 function Files({ id, value, onChange, invalid, module }) {
   const { t } = useErp(), [busy, setBusy] = useState(false), list = value || [];
@@ -78,11 +90,12 @@ function Files({ id, value, onChange, invalid, module }) {
     input.value = "";
     if (!file) return;
     setBusy(true);
-    try { const r = await postFile("/files", file, { module }, { refresh: false }); onChange([...list, { fileId: r.data._id, name: r.data.name }]); } catch (e) { toast.error(getErrorMessage(e)); } finally { setBusy(false); }
+    try { const r = await postFile("/files", await shrink(file), { module }, { refresh: false }); onChange([...list, { fileId: r.data._id, name: r.data.name }]); } catch (e) { toast.error(getErrorMessage(e)); } finally { setBusy(false); }
   };
   return (
     <div className="space-y-2">
       {list.map((f) => <div key={f.fileId} className="flex items-center justify-between gap-2 rounded-md bg-stone-100 px-3 py-2 text-sm"><span className="min-w-0 truncate">{f.name}</span><button type="button" className="shrink-0 text-red-700 hover:underline" onClick={() => onChange(list.filter((x) => x !== f))}>{t("Remove")}</button></div>)}
+      {list.length < 5 && <label className="hidden min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg bg-teal-50 text-sm font-medium text-teal-900 pointer-coarse:flex"><Camera aria-hidden className="size-5" />{t("Take a photo")}<input type="file" accept="image/*" capture="environment" className="sr-only" disabled={busy} onChange={(e) => add(e.target)} /></label>}
       {list.length < 5 && <label className={`flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed text-sm font-medium text-teal-800 hover:border-teal-700 hover:bg-teal-50 ${invalid ? "control-error border-red-500" : "border-stone-300"}`}><Upload aria-hidden className="size-4" />{t(busy ? "Uploading…" : "Choose a photo or PDF (up to 5 MB)")}<input id={id} type="file" accept="image/jpeg,image/png,image/webp,application/pdf" className="sr-only" disabled={busy} onChange={(e) => add(e.target)} /></label>}
     </div>
   );

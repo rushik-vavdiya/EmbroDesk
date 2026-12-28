@@ -6,7 +6,8 @@ import { Action, Badge, Panel, Table } from "../components/ui/index.jsx";
 import { useErp } from "../context/BusinessProvider.jsx";
 import { openPdf } from "../lib/download.js";
 import { useApi } from "../store/index.js";
-import { FormDrawer, NumberInput } from "../components/ui/Form.jsx";
+import { NumberInput } from "../components/ui/Form.jsx";
+import ExpenseForm from "../components/ExpenseForm.jsx";
 import { branch, branchFilter, print } from "./sales.jsx";
 import { cancel } from "./production.jsx";
 
@@ -58,18 +59,18 @@ const billField = { key: "bills", label: "Bill photo or PDF", type: "files", mod
 const COMMON = ["rent", "electricity", "repairs_and_maintenance", "freight_and_transport", "consumables"];
 // One button for each kind of cost: it opens the expense form with that category chosen and asks for the bill
 export function BillBox() {
-  const { t, can, today, language } = useErp(), { data } = useApi("/library/pick"), [preset, setPreset] = useState(null);
+  const { t, can, language } = useErp(), { data } = useApi("/library/pick"), [preset, setPreset] = useState(null);
   if (!can("expenses", "create")) return null;
   const rank = (c) => (COMMON.includes(c.code) ? COMMON.indexOf(c.code) : COMMON.length);
   const list = [...(data?.expense_category || [])].sort((a, b) => rank(a) - rank(b)), name = (c) => (language === "gu" && c.nameGu) || (language === "hi" && c.nameHi) || t(c.name);
-  const open = (values) => setPreset({ ...expenses.defaults({ today }), ...values });
+  const open = setPreset;
   return (
     <Panel className="mb-5" title={t("Upload a bill")} note={t("Choose what the bill is for, then add its photo or PDF as proof.")}>
       <div className="flex flex-wrap gap-2">
         {list.map((c) => <Button key={c._id} size="sm" variant="secondary" onClick={() => open({ categoryId: c._id })}><Upload className="size-4" />{name(c)}</Button>)}
         <Button size="sm" variant="secondary" onClick={() => open({ kind: "asset" })}><Upload className="size-4" />{t("Machine or equipment purchase")}</Button>
       </div>
-      {preset && <FormDrawer title="Add bill" size="lg" url="/expenses" initial={preset} fields={billForm()} onClose={() => setPreset(null)} />}
+      {preset && <ExpenseForm billFirst preset={preset} onClose={() => setPreset(null)} />}
     </Panel>
   );
 }
@@ -83,7 +84,7 @@ function BillList({ row, ctx, onClose }) {
   );
 }
 export const expenses = {
-  above: () => <BillBox />, detail: (r, ctx, onClose) => <BillList row={r} ctx={ctx} onClose={onClose} />,
+  above: () => <BillBox />, addView: (props) => <ExpenseForm {...props} />, detail: (r, ctx, onClose) => <BillList row={r} ctx={ctx} onClose={onClose} />,
   title: "Expenses", url: "/expenses", module: "expenses", dates: true, add: "Add expense", size: "lg", edit: false, defaults: (ctx) => ({ kind: "expense", day: ctx.today, _paid: "now" }),
   columns: [{ key: "number", label: "Number", sort: true }, { key: "day", label: "Date", type: "date", sort: true }, { key: "category", label: "Category", render: (r, ctx) => ctx.t(r.category) }, { key: "notes", label: "Notes" }, { key: "machineId.name", label: "Machine" }, { key: "accountId.name", label: "Paid from" }, { key: "partyId.name", label: "Supplier" }, { key: "amount", label: "Amount", type: "money", sort: true }, { key: "total", label: "Total", type: "money" }, { key: "bills", label: "Bill proof", render: (r, ctx) => <Badge tone={r.bills?.length ? "green" : "amber"}>{ctx.t(r.bills?.length ? "Added" : "Missing")}</Badge> }, { key: "status", label: "Status", type: "status" }],
   more: [{ key: "kind", label: "Type", type: "code" }, { key: "tax", label: "Tax", type: "money" }, { key: "reference", label: "Reference" }, { key: "reverseReason", label: "Reason for reversing" }],
@@ -91,8 +92,25 @@ export const expenses = {
   form: [{ key: "kind", label: "Type", type: "select", options: [{ value: "expense", label: "Expense" }, { value: "asset", label: "Machine or equipment purchase" }], required: true, hint: "Equipment is an asset. It reaches the profit report only through depreciation." }, { key: "categoryId", label: "Category", type: "lib", from: "expense_category", by: "_id", required: true, show: (r) => r.kind !== "asset" }, { key: "day", label: "Date", type: "date", required: true, span: 2 }, { key: "amount", label: "Amount before tax", unit: "₹", type: "money", required: true, span: 2 }, { key: "taxRate", label: "Tax rate", unit: "%", type: "percent", span: 2 }, { key: "_paid", label: "Payment", type: "select", options: [{ value: "now", label: "Paid now" }, { value: "later", label: "To be paid later" }], required: true, virtual: true }, { key: "accountId", label: "Paid from", type: "pick", source: "account", required: true, show: (r) => r._paid !== "later" }, { key: "partyId", label: "Supplier", type: "pick", source: "party", required: true, show: (r) => r._paid === "later" }, { key: "machineId", label: "Machine", type: "pick", source: "machine" }, { key: "orderId", label: "Order", type: "pick", source: "order", hint: "Choose an order to count this in its profit" }, branch, { key: "reference", label: "Bill number" }, { key: "notes", label: "Notes", type: "textarea", rows: 2 }, billField],
   actions: (r, ctx, tools) => [r.status === "posted" && ctx.can("expenses", "create") && { label: "Add bill", icon: Upload, onClick: () => tools.setForm({ title: "Add bill", isNew: true, url: `/expenses/${r._id}/bills`, method: "post", initial: { bills: [] }, fields: [{ ...billField, required: true }] }) }, r.status === "posted" && ctx.can("expenses", "approve") && { label: "Reverse", icon: Undo2, danger: true, onClick: () => cancel(`/expenses/${r._id}/reverse`, "Reverse this expense?", "A second entry takes it out of the books. The first one stays visible.")(tools) }],
 };
-const billForm = () => (billForm.fields ||= [{ ...billField, required: true }, ...expenses.form.filter((f) => f.key !== "bills")]);
+const emiOf = (principal, annualRate, months) => {
+  const r = annualRate / 1200;
+  return Math.round(r ? (principal * r * (1 + r) ** months) / ((1 + r) ** months - 1) : principal / months);
+};
+function EmiCalculator() {
+  const { t, money } = useErp(), [amount, setAmount] = useState(50000000), [rate, setRate] = useState(11), [months, setMonths] = useState(36);
+  const count = Math.max(1, Math.round(months || 0)), emi = emiOf(amount || 0, rate || 0, count);
+  const box = (label, value, onChange, factor) => <label className="text-sm">{t(label)}<NumberInput className="mt-1" factor={factor} value={value} onChange={onChange} /></label>;
+  return (
+    <Panel className="mb-5" title={t("Loan calculation")} note={t("Type amount, interest and months to see the EMI")}>
+      <div className="grid gap-3 sm:grid-cols-3">{box("Loan amount", amount, setAmount, 100)}{box("Interest rate", rate, setRate)}{box("Months", months, setMonths)}</div>
+      <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+        {[["EMI", emi], ["Total payable", emi * count], ["Total interest", Math.max(0, emi * count - (amount || 0))]].map(([label, value]) => <div key={label}><dt className="text-xs text-stone-500">{t(label)}</dt><dd className="text-lg font-semibold tabular-nums">{money(value)}</dd></div>)}
+      </dl>
+    </Panel>
+  );
+}
 export const loans = {
+  above: () => <EmiCalculator />,
   title: "Loans", url: "/loans", module: "accounts", add: "Add loan", edit: false, detailSize: "lg", defaults: (ctx) => ({ startDay: ctx.today, annualRate: 11, months: 36 }),
   columns: [{ key: "name", label: "Name", sort: true }, { key: "lender", label: "Lender" }, { key: "principal", label: "Loan amount", type: "money" }, { key: "annualRate", label: "Interest rate", type: "percent" }, { key: "emi", label: "EMI", type: "money" }, { key: "outstanding", label: "Outstanding", type: "money" }, { key: "next", label: "Next EMI", render: (r, ctx) => ctx.date(r.schedule?.find((s) => !s.paidDay)?.dueDay) }, { key: "status", label: "Status", type: "status" }], filters: [{ key: "status", label: "Status", options: ["active", "closed"] }],
   form: [{ key: "name", label: "Name", required: true }, { key: "lender", label: "Lender" }, { key: "principal", label: "Loan amount", unit: "₹", type: "money", required: true }, { key: "accountId", label: "Received in", type: "pick", source: "account", required: true }, { key: "annualRate", label: "Interest rate", unit: "%", type: "percent", required: true, span: 2 }, { key: "months", label: "Months", type: "number", required: true, span: 2 }, { key: "startDay", label: "Start date", type: "date", required: true, span: 2 }, { key: "notes", label: "Notes", type: "textarea", rows: 2 }],

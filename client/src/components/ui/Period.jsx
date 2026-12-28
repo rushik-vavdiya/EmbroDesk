@@ -1,18 +1,32 @@
+import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { addDays } from "../../../../shared/format.js";
 import { useErp } from "../../context/BusinessProvider.jsx";
 
 // Date range kept in the address, with quick choices. Returns [from, to, <control/>].
-export default function usePeriod(preset = "month") {
+// `chips` (preset names) shows those as buttons instead of the drop-down.
+export default function usePeriod(preset = "month", chips) {
+  const [custom, setCustom] = useState(false);
   const { t, today, settings } = useErp(), [params, setParams] = useSearchParams(), start = settings?.fyStartMonth || 4, [y, m] = today.split("-").map(Number);
   const year = `${m >= start ? y : y - 1}-${String(start).padStart(2, "0")}-01`, prevEnd = addDays(`${today.slice(0, 7)}-01`, -1);
   const PRESETS = { today: [today, today, "Today"], week: [addDays(today, -6), today, "Last 7 days"], month: [`${today.slice(0, 7)}-01`, today, "This month"], last: [`${prevEnd.slice(0, 7)}-01`, prevEnd, "Last month"], quarter: [addDays(today, -89), today, "Last 90 days"], year: [year, today, "This financial year"] };
   const from = params.get("from") || PRESETS[preset][0], to = params.get("to") || PRESETS[preset][1], key = Object.keys(PRESETS).find((k) => PRESETS[k][0] === from && PRESETS[k][1] === to) || "custom";
   const set = (a, b) => setParams((old) => { const n = new URLSearchParams(old); n.set("from", a); n.set("to", b); n.delete("page"); return n; }, { replace: true });
+  const dates = <><input type="date" aria-label={t("From")} className="control h-9 w-36" value={from} max={to} onChange={(e) => e.target.value && set(e.target.value, to)} /><input type="date" aria-label={t("To")} className="control h-9 w-36" value={to} min={from} onChange={(e) => e.target.value && set(from, e.target.value)} /></>;
+  const chip = (on) => `min-h-10 rounded-full border px-4 text-sm font-medium ${on ? "border-teal-700 bg-teal-700 text-white" : "border-stone-300 bg-white text-stone-700 hover:border-teal-700"}`;
+  if (chips) {
+    const typing = custom || !chips.includes(key);
+    return [from, to, (
+      <div key="p" role="group" aria-label={t("Period")} className="flex flex-wrap items-center gap-1.5">
+        {chips.map((k) => <button key={k} type="button" aria-pressed={!typing && key === k} className={chip(!typing && key === k)} onClick={() => { setCustom(false); set(PRESETS[k][0], PRESETS[k][1]); }}>{t(PRESETS[k][2])}</button>)}
+        <button type="button" aria-pressed={typing} className={chip(typing)} onClick={() => setCustom(true)}>{t("Custom dates")}</button>
+        {typing && dates}
+      </div>)];
+  }
   return [from, to, (
     <div key="p" className="flex flex-wrap items-center gap-1.5">
       <select aria-label={t("Period")} className="control h-9 w-auto py-0" value={key} onChange={(e) => PRESETS[e.target.value] && set(PRESETS[e.target.value][0], PRESETS[e.target.value][1])}>{Object.entries(PRESETS).map(([k, [, , text]]) => <option key={k} value={k}>{t(text)}</option>)}<option value="custom" disabled>{t("Custom dates")}</option></select>
-      <input type="date" aria-label={t("From")} className="control h-9 w-36" value={from} max={to} onChange={(e) => e.target.value && set(e.target.value, to)} /><input type="date" aria-label={t("To")} className="control h-9 w-36" value={to} min={from} onChange={(e) => e.target.value && set(from, e.target.value)} />
+      {dates}
     </div>)];
 }
 export function useBranch() {

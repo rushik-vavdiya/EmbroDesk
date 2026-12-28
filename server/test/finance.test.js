@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { FinancialTransaction } from "../src/modules/finance/finance.model.js";
-import { factory, newBusiness, today, useDatabase } from "./setup/app.js";
+import { factory, newBusiness, staff, today, useDatabase } from "./setup/app.js";
 
 useDatabase();
 const day = today();
@@ -92,4 +92,22 @@ it("keeps every journal entry balanced", async () => {
   const rows = await FinancialTransaction.find({}).setOptions({ crossTenant: true }).lean();
   expect(rows.length).toBeGreaterThan(20);
   for (const e of rows) expect(e.lines.reduce((s, l) => s + l.debit - l.credit, 0)).toBe(0);
+});
+
+it("totals every expense of the period on the server, not only one page", async () => {
+  const biz = await newBusiness(), [first, second] = biz.lib.expense_category;
+  const add = (categoryId, amount, extra = {}) => biz.api.post("/expenses", { day, categoryId, amount, accountId: biz.cash, ...extra });
+  for (let i = 0; i < 101; i++) await add(first._id, 100);
+  await add(second._id, 50000, { taxRate: 18 });
+  const wrong = await add(second._id, 70000);
+  await biz.api.post(`/expenses/${wrong._id}/reverse`, { reason: "Entered twice" }, 200);
+  const summary = await biz.api.get(`/expenses/summary?from=${day}&to=${day}`);
+  expect(summary).toMatchObject({ total: 69100, count: 102, missingBills: 102 });
+  expect(summary.byCategory.map((c) => [c.category, c.total, c.count])).toEqual([[second.name, 59000, 1], [first.name, 10100, 101]]);
+  // The same spending as the profit report, apart from the tax that can be claimed back
+  const pl = await biz.api.get(`/accounts/profit-and-loss?from=${day}&to=${day}`);
+  expect(pl.direct + pl.operating + pl.finance + pl.tax).toBe(summary.total - 9000);
+  expect((await biz.api.get("/expenses/summary?from=2020-01-01&to=2020-01-31")).total).toBe(0);
+  const operator = await staff(biz, "operator");
+  await operator.api.get("/expenses/summary", 403);
 });

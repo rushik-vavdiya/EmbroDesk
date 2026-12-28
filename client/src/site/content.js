@@ -3,6 +3,26 @@
 const topic = (en, gu) => ({ en: { what: en[0], steps: en.slice(1) }, gu: { what: gu[0], steps: gu.slice(1) } });
 
 export const TOPICS = {
+  "/manage": topic(
+    ["The simple home. See income, cost and profit, then open the work you need.",
+      "Open {Manage} after you log in.", "Choose the period at the top.", "Read income, cost and profit.", "Use {Quick actions} to add an order, bill, payment or expense.", "Open a group such as {Work} or {Money} to manage that part."],
+    ["સહેલું ઘર. આવક, ખર્ચ અને નફો જુઓ, પછી જોઈતું કામ ખોલો.",
+      "લૉગ ઇન પછી {Manage} ખોલો.", "ઉપરથી સમય પસંદ કરો.", "આવક, ખર્ચ અને નફો વાંચો.", "ઑર્ડર, બિલ, પેમેન્ટ કે ખર્ચ ઉમેરવા {Quick actions} વાપરો.", "તે ભાગ સંભાળવા {Work} કે {Money} જેવું જૂથ ખોલો."]),
+  "/money": topic(
+    ["Add expenses and income, and see where the money went.",
+      "Open {Income and expenses}.", "Click {Add expense}, choose what it was for, type the amount and {Save}.", "Choose the period with the buttons at the top.", "Under {Spent by category}, tap a category to see its entries.", "Click {Add income} for a sales bill or other money received."],
+    ["ખર્ચ અને આવક ઉમેરો, અને પૈસા ક્યાં ગયા તે જુઓ.",
+      "{Income and expenses} ખોલો.", "{Add expense} દબાવો, ખર્ચ શેનો હતો તે પસંદ કરો, રકમ લખો અને {Save}.", "ઉપરનાં બટનથી સમય પસંદ કરો.", "{Spent by category} માં વર્ગ દબાવીને તેની નોંધ જુઓ.", "વેચાણ બિલ કે બીજા મળેલા પૈસા માટે {Add income} દબાવો."]),
+  "/materials": topic(
+    ["Material for machine work: see what is in stock and add or use it with one tap.",
+      "Open {Materials}.", "Find the item, or tap {Low stock} to see what is running out.", "Press + when material comes in: choose {I bought it}, type the quantity and the cost, and {Save}.", "Press − when it is used: choose the order or the machine, and {Save}.", "Tap an item to see its history. {Undo} puts a wrong entry right."],
+    ["મશીન કામનો સામાન: સ્ટૉક જુઓ અને એક ટૅપથી ઉમેરો કે વાપરો.",
+      "{Materials} ખોલો.", "વસ્તુ શોધો, અથવા શું ખૂટે છે તે જોવા {Low stock} દબાવો.", "સામાન આવે ત્યારે + દબાવો: {I bought it} પસંદ કરો, જથ્થો અને ભાવ લખો અને {Save}.", "વપરાય ત્યારે − દબાવો: ઑર્ડર કે મશીન પસંદ કરો અને {Save}.", "ઇતિહાસ જોવા વસ્તુ દબાવો. ખોટી નોંધ {Undo} થી સુધારો."]),
+  "/profit": topic(
+    ["Income, every cost, and the profit or loss for the period you choose.",
+      "Open {Profit and income}.", "Choose today, this month or your own dates.", "Read the line: income minus cost equals profit. Green and red show the change from the period before.", "If a warning appears, finish those drafts or bills first.", "Click {Calculate a job} to know the cost of one piece before you quote."],
+    ["તમે પસંદ કરેલા સમયની આવક, દરેક ખર્ચ અને નફો કે ખોટ.",
+      "{Profit and income} ખોલો.", "આજે, આ મહિને કે તમારી તારીખ પસંદ કરો.", "લીટી વાંચો: આવકમાંથી ખર્ચ કાઢીએ એટલે નફો. લીલો અને લાલ રંગ આગલા સમય કરતાં ફેર બતાવે છે.", "ચેતવણી આવે તો પહેલા તે ડ્રાફ્ટ કે બિલ પૂરાં કરો.", "ભાવ આપતા પહેલા એક પીસનો ખર્ચ જાણવા {Calculate a job} દબાવો."]),
   "/dashboard": topic(
     ["The first screen. It shows how your unit is doing: pieces made, machines running, orders due, profit and money to collect.",
       "Open {Dashboard} in the morning.", "Choose the period at the top: today, this month or your own dates.", "Look at late orders and low stock first and act on them."],
@@ -189,7 +209,7 @@ export const slug = (path) => path.slice(1);
 
 // One line about each menu group: [English, Gujarati]
 export const GROUPS = {
-  Overview: ["See the whole unit at a glance, and give operators a simple screen.", "આખું કારખાનું એક નજરે જુઓ, અને ઓપરેટરને સહેલી સ્ક્રીન આપો."],
+  Overview: ["Manage daily work, see profit, and give operators a simple screen.", "રોજનું કામ સંભાળો, નફો જુઓ, અને ઓપરેટરને સહેલી સ્ક્રીન આપો."],
   Sales: ["Customers, prices, quotations and orders.", "ગ્રાહક, ભાવ, ક્વોટેશન અને ઓર્ડર."],
   Design: ["Make embroidery designs and know what each piece costs.", "એમ્બ્રોઇડરી ડિઝાઇન બનાવો અને દરેક પીસનો ખર્ચ જાણો."],
   Production: ["Plan machines, record pieces, check quality and send goods.", "મશીનનું પ્લાનિંગ, પીસની નોંધ, ક્વોલિટી તપાસ અને માલ મોકલવો."],

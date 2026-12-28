@@ -15,7 +15,11 @@ export default function Dashboard() {
   const day = (d) => date(d).replace(/,?\s?\d{4}$/, ""), month = (m) => date(`${m}-01`).replace(/^\d+\s/, "");
   return (
     <>
-      <PageHeader title={t("Dashboard")} subtitle={t("Welcome, {{name}}", { name: user.name.split(" ")[0] })}>{branch}{period}</PageHeader>
+      <PageHeader title={t("Dashboard")} subtitle={t("Welcome, {{name}}", { name: user.name.split(" ")[0] })}>
+        <Link className="link text-sm" to="/manage">{t("Manage")}</Link>
+        {can("accounts") && <Link className="link text-sm" to={`/profit?from=${from}&to=${to}`}>{t("Profit and income")}</Link>}
+        {branch}{period}
+      </PageHeader>
       <Load q={q} rows={10}>{(d) => (
         <div className="space-y-5">
           {d.money && <MoneySummary money_={d.money} from={from} to={to} />}

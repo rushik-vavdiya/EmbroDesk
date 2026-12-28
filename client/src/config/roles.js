@@ -18,13 +18,13 @@ export const ROLES = {
 const plain = "border-stone-300 text-stone-600";
 export const ROLE_INFO = {
   [ROLES.SUPER_ADMIN]: { label: "Super admin", badge: "border-stone-900 bg-stone-900 text-stone-50", home: "/admin" },
-  [ROLES.OWNER]: { label: "Owner", badge: "border-teal-300 bg-teal-50 text-teal-800", home: "/dashboard" },
-  [ROLES.MANAGER]: { label: "Manager", badge: "border-amber-300 bg-amber-50 text-amber-800", home: "/dashboard" },
-  [ROLES.PRODUCTION_MANAGER]: { label: "Production manager", badge: plain, home: "/dashboard" },
+  [ROLES.OWNER]: { label: "Owner", badge: "border-teal-300 bg-teal-50 text-teal-800", home: "/manage" },
+  [ROLES.MANAGER]: { label: "Manager", badge: "border-amber-300 bg-amber-50 text-amber-800", home: "/manage" },
+  [ROLES.PRODUCTION_MANAGER]: { label: "Production manager", badge: plain, home: "/manage" },
   [ROLES.SUPERVISOR]: { label: "Supervisor", badge: plain, home: "/floor" },
   [ROLES.OPERATOR]: { label: "Operator", badge: plain, home: "/operator" },
   [ROLES.DESIGNER]: { label: "Designer", badge: plain, home: "/designs" },
-  [ROLES.ACCOUNTANT]: { label: "Accountant", badge: plain, home: "/dashboard" },
+  [ROLES.ACCOUNTANT]: { label: "Accountant", badge: plain, home: "/manage" },
   [ROLES.INVENTORY_MANAGER]: { label: "Inventory manager", badge: plain, home: "/inventory" },
 };
 

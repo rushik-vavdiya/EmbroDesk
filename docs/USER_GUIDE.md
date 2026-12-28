@@ -69,12 +69,14 @@ Click your name circle at the top right, then **Log out**.
 
 There are two views. Change them with the button at the top.
 
-- **Website view** (the usual one): after login you see big cards for every job, such as **Add machine** or **New order**. No side menu. **All pages** takes you back.
+- **Website view** (the usual one): after login you see **Manage**. That screen shows income, cost and profit, then the daily jobs. No side menu. **All pages** lists every screen.
 - **Dashboard view**: a side menu on the left, described below.
 
 | Place | What it does |
 | --- | --- |
-| Left menu | Opens each part: Sales, Design, Production, Machines, Stock, Money, People, Office |
+| **Manage** | Simple home: profit, today's work, quick add buttons, and groups for Work, Money, Costing, Stock, People and Office |
+| **Profit and income** | Income minus cost for the period you choose, with cash, dues and each cost |
+| Left menu | Opens each part: Overview, Sales, Design, Production, Machines, Stock, Money, People, Office |
 | Search box (top) | Finds orders, parties and designs |
 | Language button (top) | English, Gujarati, Hindi |
 | Bell (top) | Alerts: low stock, late order, payment due |
@@ -329,8 +331,18 @@ Items below minimum stock show **Low** and appear on the dashboard.
 
 ## 9. Money
 
+Open **Income and expenses** for daily money work. Add an expense or income at the top, choose the period, and see the totals.
+
 | Job | Where |
 | --- | --- |
+| Add expense | **Income and expenses** → **Add expense** |
+| Add income | **Income and expenses** → **Add income**: sales bill or other money received |
+| See expense totals | **Spent by category** on the same screen; tap a category to see its entries |
+| Find an expense | Search box on the same screen |
+| Excel or PDF of the expenses | **Export** on the same screen |
+| Loan and EMI calculation | **Loans** |
+| Materials and machines | **Inventory** and **Machines** |
+| Money still to collect or pay | **Dues and reminders** |
 | Sales bill | **Invoices** |
 | Supplier and job-work bills | **Bills to pay** |
 | Money in or out | **Payments** → **Record payment** (choose direction) |
@@ -339,6 +351,28 @@ Items below minimum stock show **Low** and appear on the dashboard.
 | Cash and bank transfer, owner's money | **Accounts and profit** → **New entry** |
 | Machine value going down | **Accounts and profit** → **Post depreciation** (once a month) |
 | Statement, day book, profit and loss | Tabs on **Accounts and profit** |
+
+### Add an expense
+1. Tap **Add expense**.
+2. Tap what it was for, then type the amount.
+3. Check where the money came from. The account used last time is already chosen.
+4. **Save**, or **Save and add another** for the next bill.
+
+Tax, supplier, machine, order and bill number are under **More details**. On a phone, **Take a photo** adds the bill as proof.
+
+### Material: add and use
+Open **Materials**. Each item shows its quantity, with **−** and **+** beside it. Items running out are marked **Low**.
+
+| Button | Choose |
+| --- | --- |
+| **+** | **I bought it** (paid now or later), **Already had it**, or **Count correction** |
+| **−** | **Used for an order**, **Used on a machine**, or **Damaged or count correction** |
+
+Tap an item for its history. **Undo** reverses a wrong entry made here. **Buy again** appears on low items.
+Do not also add a material purchase under **Add expense**: it would be counted twice.
+
+### Profit and income
+Open **Profit and income** and choose the period. Income minus cost is the profit. Each figure shows how it changed from the period before: a month so far is set against the same days of last month. **Month by month** shows the last 12 months.
 
 ### Know the cost of a job
 Menu **Costing** → **New cost sheet**. Type quantity, stitches, heads and your sale rate.
@@ -365,6 +399,10 @@ On an order, the **Cost and profit** tab compares the estimate with the real cos
 5. **Payslip (PDF)** prints the slip.
 
 ## 11. Reports and dashboard
+
+**Manage**: the simple home. Income, cost and profit sit at the top. **Quick actions** add an order, invoice, payment, expense, cost sheet, production entry or attendance. The groups below open the rest of the business.
+
+**Profit and income**: choose the period. Read **Total income**, **Total cost** and **Profit**. The line is income minus cost. Draft invoices and unposted salaries are listed if they are not yet in the figure. **Calculate a job** opens a cost sheet for one piece.
 
 **Dashboard**: today's pieces, machines running, orders, profit, money to receive and pay.
 Choose the period at the top (today, this month, last month, custom dates).

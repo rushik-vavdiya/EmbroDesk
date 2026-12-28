@@ -11,7 +11,7 @@ export const StockLevel = defineModel("StockLevel", { itemId: ref("InventoryItem
 export const MOVES = ["opening", "receipt", "issue", "return", "transfer_in", "transfer_out", "adjustment", "reversal"];
 export const InventoryTransaction = defineModel("InventoryTransaction", {
   type: { type: String, enum: MOVES, required: true }, day, itemId: ref("InventoryItem", { required: true }), warehouseId: ref("Warehouse", { required: true }), qty: { type: Number, required: true }, value: { type: Number, required: true }, // both signed
-  refType: String, refId: ref(undefined), orderId: ref("ProductionOrder"), reason: text, reversedBy: ref("InventoryTransaction"), reversalOf: ref("InventoryTransaction"),
+  refType: String, refId: ref(undefined), orderId: ref("ProductionOrder"), machineId: ref("Machine"), billId: ref("Invoice"), reason: text, reversedBy: ref("InventoryTransaction"), reversalOf: ref("InventoryTransaction"),
 }, { indexes: [[{ itemId: 1, createdAt: -1 }], [{ refType: 1, refId: 1 }], [{ orderId: 1 }], [{ day: 1 }]] });
 export const PurchaseOrder = defineModel("PurchaseOrder", {
   number: String, supplierId: ref("Party", { required: true }), day: { ...day, required: true }, expectedDay: day, warehouseId: ref("Warehouse", { required: true }),

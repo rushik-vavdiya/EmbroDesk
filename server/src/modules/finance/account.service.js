@@ -80,6 +80,19 @@ const checkBills = async (ctx, bills = []) => {
 };
 const proofFilter = { hooks: { filter: (ctx, where, query) => { if (["missing", "added"].includes(query.proof)) where["bills.0"] = { $exists: query.proof === "added" }; } } };
 export const expenses = crudService(Expense, { ...proofFilter, search: ["number", "category", "reference", "notes"], filters: ["categoryId", "kind", "status", "machineId", "branchId"], populate: ["partyId", "accountId", "machineId"], dateField: "day", sort: "-day -createdAt", branch: true });
+// Totals of every posted expense in the period, not only the rows of one page of the list
+export const expenseSummary = async (ctx, { from, to, branchId }) => {
+  const rows = await Expense.find(expenses.filterFor(ctx, { from, to, branchId, status: "posted" })).select("categoryId category total bills.fileId").lean();
+  const groups = new Map();
+  let total = 0, missingBills = 0;
+  for (const r of rows) {
+    const key = String(r.categoryId || ""), group = groups.get(key) || { categoryId: r.categoryId || null, category: r.category, total: 0, count: 0 };
+    group.total += r.total; group.count += 1; total += r.total;
+    if (!r.bills?.length) missingBills += 1;
+    groups.set(key, group);
+  }
+  return { total, count: rows.length, missingBills, byCategory: [...groups.values()].sort((a, b) => b.total - a.total) };
+};
 export const createExpense = (ctx, d) => inTransaction(async () => {
   ctx.checkBranch(d.branchId);
   await assertRefs(ctx, Expense, d);

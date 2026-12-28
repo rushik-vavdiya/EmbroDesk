@@ -128,7 +128,9 @@ export default function ResourcePage({ config: c, embedded, fixed, defaults }) {
           </>
         )}
       </div>
-      {form && <FormDrawer title={form.title || (form.row ? c.editTitle || "Edit" : c.add || "Add")} size={form.size || c.size} fields={form.fields || c.form} isNew={form.isNew ?? !form.row}
+      {/* a list may bring its own screen for adding; edits and row actions still use the form */}
+      {form && !form.row && !form.url && c.addView && <c.addView onClose={() => setForm(null)} />}
+      {form && !(!form.row && !form.url && c.addView) && <FormDrawer title={form.title || (form.row ? c.editTitle || "Edit" : c.add || "Add")} size={form.size || c.size} fields={form.fields || c.form} isNew={form.isNew ?? !form.row}
         initial={form.initial || (form.row ? (c.toForm ? c.toForm(form.row, ctx) : form.row) : { ...(typeof c.defaults === "function" ? c.defaults(ctx) : c.defaults), ...defaults })}
         url={form.url || (form.row ? `${c.url}/${form.row._id}` : c.url)} method={form.method || (form.row ? c.updateMethod || "patch" : "post")} transform={form.transform || c.transform} extra={form.extra || c.formExtra} submit={form.submit}
         onClose={() => setForm(null)} onDone={(d) => { form.onDone?.(d); if (!form.row && !form.url && c.afterCreate) c.afterCreate(d, { navigate }); }} />}

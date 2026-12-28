@@ -30,6 +30,7 @@ export const paymentRoutes = posted("payments", c.payments, s.payment, (r) => {
   r.post("/:id/reverse", can("payments", "approve"), validate(reason), c.payments.reverse);
 });
 export const expenseRoutes = posted("expenses", c.expenses, s.expense, (r) => {
+  r.get("/summary", can("expenses"), c.expenses.summary);
   r.post("/:id/reverse", can("expenses", "approve"), validate(reason), c.expenses.reverse);
   r.post("/:id/bills", can("expenses", "create"), validate(s.bills), c.expenses.addBills);
   r.delete("/:id/bills/:fileId", can("expenses", "approve"), c.expenses.removeBill);

@@ -40,6 +40,7 @@ export const cashFlow = async (ctx, { from, to, branchId }) => {
   ]);
   const kind = ({ refType, codes, net }) => {
     if (refType === "Payment") return net > 0 ? "from_customers" : "to_suppliers";
+    if (refType === "Stock") return "to_suppliers"; // material bought and paid at once
     if (refType === "Expense") return codes.includes("fixed_asset") ? "machines_bought" : "expenses_paid";
     if (refType === "Entry") return codes.includes("equity") ? "owner_put_in" : codes.includes("drawings") ? "owner_took_out" : "other_income";
     return { SalaryPayment: "salaries_paid", Advance: "staff_advances", Loan: "loans_received", LoanEmi: "loan_emi" }[refType] || "other";

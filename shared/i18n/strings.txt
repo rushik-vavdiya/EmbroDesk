@@ -2082,3 +2082,124 @@ Bill added|બિલ ઉમેરાયું|बिल जोड़ा गय�
 Bill removed|બિલ દૂર કર્યું|बिल हटाया गया
 Choose a bill photo or PDF|બિલનો ફોટો અથવા PDF પસંદ કરો|बिल की फ़ोटो या PDF चुनें
 Only 5 bills can be added to one expense|એક ખર્ચમાં ફક્ત 5 બિલ ઉમેરી શકાય|एक खर्च में सिर्फ़ 5 बिल जोड़े जा सकते हैं
+Manage|સંભાળ|संभाल
+Profit and income|નફો અને આવક|मुनाफ़ा और आय
+Simple home for daily work, money and profit|રોજના કામ, પૈસા અને નફાનું સહેલું ઘર|रोज़ के काम, पैसे और मुनाफ़े का आसान घर
+Total income|કુલ આવક|कुल आय
+Income minus cost is the profit|આવકમાંથી ખર્ચ કાઢીએ એટલે નફો|आय में से लागत घटाएँ तो मुनाफ़ा
+Open profit calculation|નફાની ગણતરી ખોલો|मुनाफ़े की गणना खोलें
+Calculate a job|કામનો હિસાબ કરો|काम का हिसाब करें
+Cash in all accounts|બધાં ખાતાંની રોકડ|सभी खातों की नकदी
+Quick actions|ઝડપી કામ|तेज़ काम
+Manage the business|ધંધો સંભાળો|कारोबार संभालें
+See full dashboard|પૂરું ડેશબોર્ડ જુઓ|पूरा डैशबोर्ड देखें
+See every screen|બધી સ્ક્રીન જુઓ|हर स्क्रीन देखें
+Orders, production and machines|ઑર્ડર, પ્રોડક્શન અને મશીન|ऑर्डर, उत्पादन और मशीनें
+Bills, payments, expenses and profit|બિલ, પેમેન્ટ, ખર્ચ અને નફો|बिल, भुगतान, खर्च और मुनाफ़ा
+Know the cost of a job before you quote|ભાવ આપતા પહેલા કામનો ખર્ચ જાણો|भाव देने से पहले काम की लागत जानें
+Thread, fabric and purchases|દોરા, કાપડ અને ખરીદી|धागा, कपड़ा और खरीद
+Attendance, salary and staff|હાજરી, પગાર અને સ્ટાફ|हाज़िरी, वेतन और स्टाफ़
+Reports and settings|રિપોર્ટ અને સેટિંગ|रिपोर्ट और सेटिंग
+Open this area|આ ભાગ ખોલો|यह हिस्सा खोलें
+Nothing to show for your role|તમારા રોલ માટે બતાવવાનું કંઈ નથી|आपकी भूमिका के लिए दिखाने को कुछ नहीं
+Choose the period, then read income, cost and profit|સમય પસંદ કરો, પછી આવક, ખર્ચ અને નફો વાંચો|अवधि चुनें, फिर आय, लागत और मुनाफ़ा पढ़ें
+This figure uses posted invoices and recorded costs|આ આંકડો પોસ્ટ થયેલા ઇનવૉઇસ અને નોંધાયેલા ખર્ચ પરથી છે|यह आँकड़ा पोस्ट किए इनवॉइस और दर्ज लागत से है
+Income|આવક|आय
+Costs|ખર્ચ|लागत
+Result|પરિણામ|परिणाम
+Money still to collect|હજી લેવાના પૈસા|अभी वसूलने का पैसा
+Money still to pay|હજી આપવાના પૈસા|अभी चुकाने का पैसा
+Full profit report|પૂરો નફા રિપોર્ટ|पूरी मुनाफ़ा रिपोर्ट
+Open Manage|સંભાળ ખોલો|संभाल खोलें
+Income and expenses|આવક અને ખર્ચ|आय और खर्च
+Add income, expenses and bills, and see what is still to receive or pay|આવક, ખર્ચ અને બિલ ઉમેરો, અને હજી લેવાના કે આપવાના પૈસા જુઓ|आय, खर्च और बिल जोड़ें, और देखें अभी क्या लेना या देना बाकी है
+Add income|આવક ઉમેરો|आय जोड़ें
+Sales invoice|વેચાણ બિલ|बिक्री बिल
+Money that is not a sales bill|વેચાણ બિલ ન હોય તેવા પૈસા|बिक्री बिल के अलावा आया पैसा
+Rent, power, repair and other costs|ભાડું, વીજળી, રિપેર અને બીજા ખર્ચ|किराया, बिजली, मरम्मत और अन्य खर्च
+Customer paid a bill|ગ્રાહકે બિલ ચૂકવ્યું|ग्राहक ने बिल चुकाया
+You paid a supplier or bill|તમે સપ્લાયર કે બિલ ચૂકવ્યું|आपने सप्लायर या बिल चुकाया
+Choose a category, type the amount, then save|વર્ગ પસંદ કરો, રકમ લખો, પછી સાચવો|श्रेणी चुनें, राशि लिखें, फिर सहेजें
+Find a bill, expense or payment|બિલ, ખર્ચ કે પેમેન્ટ શોધો|बिल, खर्च या भुगतान खोजें
+All money|બધા પૈસા|सारा पैसा
+No money records in this period|આ સમયગાળામાં પૈસાની કોઈ નોંધ નથી|इस अवधि में पैसे का कोई रिकॉर्ड नहीं
+Open money|પૈસા ખોલો|पैसा खोलें
+Add expenses first, then income, loans, stock and machines, and see every calculation|પહેલા ખર્ચ ઉમેરો, પછી આવક, લોન, સ્ટૉક અને મશીન, અને દરેક હિસાબ જુઓ|पहले खर्च जोड़ें, फिर आय, लोन, स्टॉक और मशीनें, और हर हिसाब देखें
+Amount, interest and months|રકમ, વ્યાજ અને મહિના|राशि, ब्याज और महीने
+Thread, fabric and other material|દોરો, કાપડ અને બીજો સામાન|धागा, कपड़ा और अन्य सामग्री
+Name, heads and needles|નામ, હેડ અને સોય|नाम, हेड और सुइयाँ
+Expenses this period|આ સમયગાળાનો ખર્ચ|इस अवधि का खर्च
+missing bill proof|બિલનો પુરાવો બાકી|बिल का सबूत बाकी
+Bill proof added|બિલનો પુરાવો ઉમેરાયો|बिल का सबूत जोड़ा गया
+Loan left|બાકી લોન|बाकी लोन
+No active loan|કોઈ ચાલુ લોન નથી|कोई चालू लोन नहीं
+Materials at or below minimum|ન્યૂનતમ કે તેથી ઓછો સામાન|न्यूनतम या उससे कम सामग्री
+Expense calculation|ખર્ચનો હિસાબ|खर्च का हिसाब
+Each category in this period|આ સમયગાળાની દરેક શ્રેણી|इस अवधि की हर श्रेणी
+Total expenses|કુલ ખર્ચ|कुल खर्च
+All calculation|બધો હિસાબ|सारा हिसाब
+Loan calculation|લોનનો હિસાબ|लोन का हिसाब
+Type amount, interest and months to see the EMI|હપ્તો જોવા રકમ, વ્યાજ અને મહિના લખો|किस्त देखने के लिए राशि, ब्याज और महीने लिखें
+Total payable|કુલ ચૂકવવાનું|कुल चुकाना
+Total interest|કુલ વ્યાજ|कुल ब्याज
+Find expense, bill, loan, stock or machine|ખર્ચ, બિલ, લોન, સ્ટૉક કે મશીન શોધો|खर्च, बिल, लोन, स्टॉक या मशीन खोजें
+No loans yet|હજી કોઈ લોન નથી|अभी कोई लोन नहीं
+No materials yet|હજી કોઈ સામાન નથી|अभी कोई सामग्री नहीं
+Expenses, loans, stock, machines and profit|ખર્ચ, લોન, સ્ટૉક, મશીન અને નફો|खर्च, लोन, स्टॉक, मशीनें और मुनाफ़ा
+What was it for?|ખર્ચ શેનો હતો?|ख़र्च किसका था?
+New machine|નવું મશીન|नई मशीन
+Show all|બધા બતાવો|सभी दिखाएं
+Add a cash or bank account first, on the Accounts screen.|પહેલાં Accounts સ્ક્રીન પર રોકડ કે બૅન્ક ખાતું ઉમેરો.|पहले Accounts स्क्रीन पर नकद या बैंक खाता जोड़ें।
+More details|વધુ વિગત|और विवरण
+Fewer details|ઓછી વિગત|कम विवरण
+Save and add another|સાચવો અને બીજો ઉમેરો|सहेजें और दूसरा जोड़ें
+Enter an amount|રકમ લખો|रकम लिखें
+{{name}} {{amount}} saved|{{name}} {{amount}} સાચવ્યા|{{name}} {{amount}} सहेजा गया
+Take a photo|ફોટો પાડો|फ़ोटो लें
+Add money in and out, and see where it went|પૈસાની આવક-જાવક ઉમેરો અને ક્યાં ગયા તે જુઓ|पैसे का आना-जाना जोड़ें और देखें कहाँ गया
+Entries: {{count}}|નોંધ: {{count}}|प्रविष्टियाँ: {{count}}
+Profit is income minus every cost, including salary and material used. Expenses include tax and machines bought, so the three numbers do not subtract directly.|નફો એટલે આવકમાંથી પગાર અને વપરાયેલા સામાન સહિત દરેક ખર્ચ બાદ કરતાં બચે તે. ખર્ચમાં ટૅક્સ અને ખરીદેલાં મશીન પણ છે, એટલે ત્રણેય આંકડાની સીધી બાદબાકી નહીં થાય.|मुनाफ़ा यानी आय में से वेतन और लगे सामान समेत हर लागत घटाने पर बची रकम। ख़र्च में टैक्स और खरीदी मशीनें भी हैं, इसलिए तीनों आँकड़े सीधे नहीं घटते।
+{{count}} expenses have no bill attached|{{count}} ખર્ચમાં બિલ જોડ્યું નથી|{{count}} ख़र्चों में बिल नहीं लगा
+Spent by category|વર્ગ પ્રમાણે ખર્ચ|श्रेणी के अनुसार ख़र्च
+Tap a category to see its entries|તેની નોંધ જોવા વર્ગ દબાવો|प्रविष्टियाँ देखने के लिए श्रेणी दबाएँ
+No bill|બિલ નથી|बिल नहीं
+Show more|વધુ બતાવો|और दिखाएँ
+Sales bill|વેચાણ બિલ|बिक्री बिल
+Money for work you did for a customer|ગ્રાહક માટે કરેલા કામના પૈસા|ग्राहक के लिए किए काम के पैसे
+Other money received|બીજા મળેલા પૈસા|दूसरा मिला पैसा
+Press + when material comes in, and − when it is used|સામાન આવે ત્યારે + દબાવો, વપરાય ત્યારે −|सामान आए तो + दबाएँ, लगे तो −
+I bought it|મેં ખરીદ્યું|मैंने खरीदा
+Adds the stock and records the money|સ્ટૉક ઉમેરે અને પૈસા નોંધે|स्टॉक जोड़ता है और पैसा दर्ज करता है
+Already had it|પહેલેથી હતું|पहले से था
+Stock you had before using this system|આ સિસ્ટમ વાપરતા પહેલાં હતો તે સ્ટૉક|इस सिस्टम से पहले का स्टॉक
+Count correction|ગણતરી સુધારો|गिनती सुधार
+You counted more than the system shows|ગણતાં સિસ્ટમ કરતાં વધુ નીકળ્યું|गिनने पर सिस्टम से ज़्यादा निकला
+Used for an order|ઑર્ડરમાં વપરાયું|ऑर्डर में लगा
+Counted in the cost of that order|તે ઑર્ડરના ખર્ચમાં ગણાય|उस ऑर्डर की लागत में गिना जाता है
+Used on a machine|મશીન પર વપરાયું|मशीन पर लगा
+Needle, oil or spare part|સોય, તેલ કે સ્પેર પાર્ટ|सुई, तेल या स्पेयर पार्ट
+Damaged or count correction|બગડ્યું કે ગણતરી સુધારો|खराब या गिनती सुधार
+Gone, but not used for work|ઘટ્યું, પણ કામમાં વપરાયું નથી|घटा, पर काम में नहीं लगा
+Lost|ખોવાયું|खो गया
+Counting difference|ગણતરીમાં ફેર|गिनती में फ़र्क
+Enter a quantity|જથ્થો લખો|मात्रा लिखें
+You cannot take out more than is in stock|સ્ટૉકમાં છે તેનાથી વધુ કાઢી શકાય નહીં|स्टॉक से ज़्यादा नहीं निकाल सकते
+{{name}}: {{qty}} {{unit}} in stock now|{{name}}: હવે સ્ટૉકમાં {{qty}} {{unit}}|{{name}}: अब स्टॉक में {{qty}} {{unit}}
+Add stock|સ્ટૉક ઉમેરો|स्टॉक जोड़ें
+Use stock|સ્ટૉક વાપરો|स्टॉक निकालें
+Undone|રદ કર્યું|रद्द किया
+Bought|ખરીદ્યું|खरीदा
+Moved in|અંદર ખસેડ્યું|अंदर लाया
+Moved out|બહાર ખસેડ્યું|बाहर भेजा
+Undo this entry?|આ નોંધ રદ કરવી?|यह प्रविष्टि रद्द करें?
+The stock and the money go back. Both entries stay in the history.|સ્ટૉક અને પૈસા પાછા થશે. બન્ને નોંધ ઇતિહાસમાં રહેશે.|स्टॉक और पैसा वापस होगा। दोनों प्रविष्टियाँ इतिहास में रहेंगी।
+Buy again|ફરી ખરીદો|फिर खरीदें
+Full item list|વસ્તુઓની પૂરી યાદી|वस्तुओं की पूरी सूची
+Choose an order or a machine|ઑર્ડર કે મશીન પસંદ કરો|ऑर्डर या मशीन चुनें
+This entry came from another screen. Cancel it there.|આ નોંધ બીજી સ્ક્રીન પરથી આવી છે. ત્યાં રદ કરો.|यह प्रविष्टि दूसरी स्क्रीन से आई है। वहीं रद्द करें।
+No change|ફેર નથી|कोई बदलाव नहीं
+Month by month|મહિના પ્રમાણે|महीने के अनुसार
+The last 12 months, whatever period is chosen above|છેલ્લા 12 મહિના, ઉપર ગમે તે સમય પસંદ કર્યો હોય|पिछले 12 महीने, ऊपर कोई भी समय चुना हो
+Compared with {{from}} to {{to}}|{{from}} થી {{to}} સાથે સરખામણી|{{from}} से {{to}} की तुलना में
+This period and the one before|આ સમય અને આગલો સમય|यह समय और पिछला समय
+Before|આગલા સમયે|पहले
