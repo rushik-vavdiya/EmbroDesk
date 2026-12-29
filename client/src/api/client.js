@@ -43,6 +43,7 @@ export const setAccessToken = (token) => {
 //   use the same refresh token at once
 export const refreshSession = () => {
   if (!refreshPromise) {
+    const before = accessToken;
     const run = async () => {
       const { data } = await axios.post("/api/v1/auth/refresh", null, { withCredentials: true, headers: { "Accept-Language": lang() } });
       setAccessToken(data.data.accessToken);
@@ -55,8 +56,11 @@ export const refreshSession = () => {
 
     refreshPromise = locked()
       .catch((error) => {
-        setAccessToken(null);
-        onSessionEnd();
+        // A login made while this was still waiting must not be thrown away
+        if (accessToken === before) {
+          setAccessToken(null);
+          onSessionEnd();
+        }
         throw error;
       })
       .finally(() => {

@@ -16,7 +16,7 @@ export default function SiteLayout() {
   return (
     <div className="min-h-screen bg-white">
       {signedIn ? <AppHeader /> : <SiteHeader />}
-      <main><Suspense fallback={<PageLoader />}><Outlet /></Suspense></main>
+      <main><Suspense key={pathname} fallback={<PageLoader />}><Outlet /></Suspense></main>
       <SiteFooter />
     </div>
   );

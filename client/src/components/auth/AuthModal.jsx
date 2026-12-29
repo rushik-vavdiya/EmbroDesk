@@ -24,7 +24,8 @@ export default function AuthModal() {
     if (!loading && user && view) navigate(from || landing(user.role), { replace: true });
   }, [loading, user, view, from, navigate]);
 
-  if (!view || loading || user) return null;
+  // Shown at once, even while the server is still waking up to say who is here
+  if (!view || user) return null;
 
   const titleId = `auth-title-${view}`;
   const props = { titleId, go: openAuth, email: authState.email };

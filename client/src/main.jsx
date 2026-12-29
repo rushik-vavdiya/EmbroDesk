@@ -12,6 +12,14 @@ import LeaveGuard from "./components/ui/LeaveGuard.jsx";
 import App from "./App.jsx";
 import "./index.css";
 
+// After a new deploy, an open tab asks for page files that are gone: load the new version.
+// Only once in 10 seconds, so a real network problem cannot loop.
+window.addEventListener("vite:preloadError", () => {
+  if (Date.now() - Number(sessionStorage.getItem("reloaded")) < 10000) return;
+  sessionStorage.setItem("reloaded", Date.now());
+  window.location.reload();
+});
+
 // A data router, so leaving a page with unsaved changes can be stopped
 const router = createBrowserRouter([{
   path: "*",
