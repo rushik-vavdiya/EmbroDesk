@@ -12,11 +12,7 @@ import { landing } from "../lib/view.js";
 import { HeaderMenus, HeaderMenusMobile } from "../site/HeaderMenus.jsx";
 import { useSite } from "../site/shared.jsx";
 
-export const Mark = () => (
-  <svg aria-hidden="true" viewBox="-12 -12 24 24" className="size-8 shrink-0 rounded-lg bg-teal-700 p-1 text-white">
-    {Array.from({ length: 8 }, (_, i) => <line key={i} x1="0" y1="-4" x2="0" y2="-10" transform={`rotate(${i * 45})`} stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />)}
-  </svg>
-);
+export const Mark = () => <img src="/logo.svg" alt="" className="size-10 shrink-0" />;
 
 // The website's own pages, shown on the top row of both headers
 export const siteLinks = (words) => [["/", words.home], ["/how-it-works", words.howNav], ["/about", words.aboutNav], ["/faq", words.faqNav], ["/contact", words.contactNav]];
@@ -39,7 +35,7 @@ export default function SiteHeader() {
   return (
     <header className="sticky top-0 z-20 border-b border-stone-200 bg-white shadow-sm" onClick={(e) => e.target.closest("a") && setOpen(false)}>
       <div className="mx-auto flex h-16 max-w-[1600px] items-center gap-2 px-4 sm:px-8 xl:gap-6">
-        <Link to="/" title={APP_NAME} className="flex min-w-0 items-center gap-2.5 font-semibold"><Mark /><span className="truncate">{APP_NAME}</span></Link>
+        <Link to="/" title={APP_NAME} className="flex min-w-0 items-center gap-2.5 text-xl font-bold tracking-tight"><Mark /><span className="truncate">{APP_NAME}</span></Link>
         <nav aria-label={t("Main menu")} className="hidden shrink-0 items-center gap-0.5 lg:flex xl:gap-1">
           {siteLinks(words).map(([to, label]) => <NavLink key={to} to={to} end className={link}>{label}</NavLink>)}
         </nav>

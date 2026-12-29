@@ -73,7 +73,7 @@ export function AppHeader() {
     <>
   <header className={`no-print sticky top-0 z-20 border-b border-stone-200 bg-white shadow-sm ${pathname.startsWith("/studio/") ? "hidden" : ""}`} onClick={(e) => e.target.closest("a") && setOpen(false)}>
     <div className="mx-auto flex h-16 max-w-[1600px] items-center gap-2 px-3 sm:px-8 lg:gap-3 xl:gap-6">
-      <Link to={admin ? "/admin" : "/"} className="flex min-w-0 items-center gap-2.5 font-semibold lg:max-w-72"><Mark /><span className="truncate max-sm:hidden">{erp.business?.name || APP_NAME}</span></Link>
+      <Link to={admin ? "/admin" : "/"} title={APP_NAME} className="flex min-w-0 items-center gap-2.5 text-xl font-bold tracking-tight"><Mark /><span className="truncate">{APP_NAME}</span></Link>
       {!admin && (
         <nav aria-label={t("Main menu")} className="hidden shrink-0 items-center gap-0.5 lg:flex xl:gap-1">
           {siteLinks(words).map(([to, label]) => <NavLink key={to} to={to} end className={topLink}>{label}</NavLink>)}

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<style>.t{stroke-width:1.75;stroke-dasharray:1;animation:sew 8s linear infinite both}
+@keyframes sew{0%{stroke-dashoffset:1;opacity:1}3%{stroke-dashoffset:0}88%{stroke-dashoffset:0;opacity:1}94%,100%{stroke-dashoffset:0;opacity:0}}
+.n{animation:needle 8s ease-in-out infinite}
+@keyframes needle{0%{transform:translate(32px,20px);opacity:1}7.5%{transform:translate(44px,32px)}15%{transform:translate(32px,44px)}22.5%{transform:translate(20px,32px)}30%{transform:translate(32px,20px);opacity:1}34%,100%{transform:translate(32px,20px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.t{animation:none}.n{display:none}}</style>
+<rect width="64" height="64" rx="14" fill="#134e4a"/>
+<clipPath id="c0"><path d="M32 9 41 20 32 31 23 20Z"/></clipPath><path d="M32 9 41 20 32 31 23 20Z" fill="#fbbf24" opacity=".28"/><g clip-path="url(#c0)" stroke="#fbbf24">
+<path class="t" pathLength="1" style="animation-delay:0.00s" d="M11.3 21.3 33.3 -0.7"/>
+<path class="t" pathLength="1" style="animation-delay:0.04s" d="M12.7 22.7 34.7 0.7"/>
+<path class="t" pathLength="1" style="animation-delay:0.08s" d="M14.1 24.1 36.1 2.1"/>
+<path class="t" pathLength="1" style="animation-delay:0.12s" d="M15.5 25.5 37.5 3.5"/>
+<path class="t" pathLength="1" style="animation-delay:0.16s" d="M16.9 26.9 38.9 4.9"/>
+<path class="t" pathLength="1" style="animation-delay:0.20s" d="M18.2 28.2 40.2 6.2"/>
+<path class="t" pathLength="1" style="animation-delay:0.24s" d="M19.6 29.6 41.6 7.6"/>
+<path class="t" pathLength="1" style="animation-delay:0.28s" d="M21.0 31.0 43.0 9.0"/>
+<path class="t" pathLength="1" style="animation-delay:0.32s" d="M22.4 32.4 44.4 10.4"/>
+<path class="t" pathLength="1" style="animation-delay:0.36s" d="M23.8 33.8 45.8 11.8"/>
+<path class="t" pathLength="1" style="animation-delay:0.40s" d="M25.1 35.1 47.1 13.1"/>
+<path class="t" pathLength="1" style="animation-delay:0.44s" d="M26.5 36.5 48.5 14.5"/>
+<path class="t" pathLength="1" style="animation-delay:0.48s" d="M27.9 37.9 49.9 15.9"/>
+<path class="t" pathLength="1" style="animation-delay:0.52s" d="M29.3 39.3 51.3 17.3"/>
+<path class="t" pathLength="1" style="animation-delay:0.56s" d="M30.7 40.7 52.7 18.7"/>
+</g>
+<clipPath id="c1"><path d="M44 23 55 32 44 41 33 32Z"/></clipPath><path d="M44 23 55 32 44 41 33 32Z" fill="#fff" opacity=".28"/><g clip-path="url(#c1)" stroke="#fff">
+<path class="t" pathLength="1" style="animation-delay:0.60s" d="M23.3 33.3 45.3 11.3"/>
+<path class="t" pathLength="1" style="animation-delay:0.64s" d="M24.7 34.7 46.7 12.7"/>
+<path class="t" pathLength="1" style="animation-delay:0.68s" d="M26.1 36.1 48.1 14.1"/>
+<path class="t" pathLength="1" style="animation-delay:0.72s" d="M27.5 37.5 49.5 15.5"/>
+<path class="t" pathLength="1" style="animation-delay:0.76s" d="M28.9 38.9 50.9 16.9"/>
+<path class="t" pathLength="1" style="animation-delay:0.80s" d="M30.2 40.2 52.2 18.2"/>
+<path class="t" pathLength="1" style="animation-delay:0.84s" d="M31.6 41.6 53.6 19.6"/>
+<path class="t" pathLength="1" style="animation-delay:0.88s" d="M33.0 43.0 55.0 21.0"/>
+<path class="t" pathLength="1" style="animation-delay:0.92s" d="M34.4 44.4 56.4 22.4"/>
+<path class="t" pathLength="1" style="animation-delay:0.96s" d="M35.8 45.8 57.8 23.8"/>
+<path class="t" pathLength="1" style="animation-delay:1.00s" d="M37.1 47.1 59.1 25.1"/>
+<path class="t" pathLength="1" style="animation-delay:1.04s" d="M38.5 48.5 60.5 26.5"/>
+<path class="t" pathLength="1" style="animation-delay:1.08s" d="M39.9 49.9 61.9 27.9"/>
+<path class="t" pathLength="1" style="animation-delay:1.12s" d="M41.3 51.3 63.3 29.3"/>
+<path class="t" pathLength="1" style="animation-delay:1.16s" d="M42.7 52.7 64.7 30.7"/>
+</g>
+<clipPath id="c2"><path d="M32 33 41 44 32 55 23 44Z"/></clipPath><path d="M32 33 41 44 32 55 23 44Z" fill="#fbbf24" opacity=".28"/><g clip-path="url(#c2)" stroke="#fbbf24">
+<path class="t" pathLength="1" style="animation-delay:1.20s" d="M11.3 45.3 33.3 23.3"/>
+<path class="t" pathLength="1" style="animation-delay:1.24s" d="M12.7 46.7 34.7 24.7"/>
+<path class="t" pathLength="1" style="animation-delay:1.28s" d="M14.1 48.1 36.1 26.1"/>
+<path class="t" pathLength="1" style="animation-delay:1.32s" d="M15.5 49.5 37.5 27.5"/>
+<path class="t" pathLength="1" style="animation-delay:1.36s" d="M16.9 50.9 38.9 28.9"/>
+<path class="t" pathLength="1" style="animation-delay:1.40s" d="M18.2 52.2 40.2 30.2"/>
+<path class="t" pathLength="1" style="animation-delay:1.44s" d="M19.6 53.6 41.6 31.6"/>
+<path class="t" pathLength="1" style="animation-delay:1.48s" d="M21.0 55.0 43.0 33.0"/>
+<path class="t" pathLength="1" style="animation-delay:1.52s" d="M22.4 56.4 44.4 34.4"/>
+<path class="t" pathLength="1" style="animation-delay:1.56s" d="M23.8 57.8 45.8 35.8"/>
+<path class="t" pathLength="1" style="animation-delay:1.60s" d="M25.1 59.1 47.1 37.1"/>
+<path class="t" pathLength="1" style="animation-delay:1.64s" d="M26.5 60.5 48.5 38.5"/>
+<path class="t" pathLength="1" style="animation-delay:1.68s" d="M27.9 61.9 49.9 39.9"/>
+<path class="t" pathLength="1" style="animation-delay:1.72s" d="M29.3 63.3 51.3 41.3"/>
+<path class="t" pathLength="1" style="animation-delay:1.76s" d="M30.7 64.7 52.7 42.7"/>
+</g>
+<clipPath id="c3"><path d="M20 23 31 32 20 41 9 32Z"/></clipPath><path d="M20 23 31 32 20 41 9 32Z" fill="#fff" opacity=".28"/><g clip-path="url(#c3)" stroke="#fff">
+<path class="t" pathLength="1" style="animation-delay:1.80s" d="M-0.7 33.3 21.3 11.3"/>
+<path class="t" pathLength="1" style="animation-delay:1.84s" d="M0.7 34.7 22.7 12.7"/>
+<path class="t" pathLength="1" style="animation-delay:1.88s" d="M2.1 36.1 24.1 14.1"/>
+<path class="t" pathLength="1" style="animation-delay:1.92s" d="M3.5 37.5 25.5 15.5"/>
+<path class="t" pathLength="1" style="animation-delay:1.96s" d="M4.9 38.9 26.9 16.9"/>
+<path class="t" pathLength="1" style="animation-delay:2.00s" d="M6.2 40.2 28.2 18.2"/>
+<path class="t" pathLength="1" style="animation-delay:2.04s" d="M7.6 41.6 29.6 19.6"/>
+<path class="t" pathLength="1" style="animation-delay:2.08s" d="M9.0 43.0 31.0 21.0"/>
+<path class="t" pathLength="1" style="animation-delay:2.12s" d="M10.4 44.4 32.4 22.4"/>
+<path class="t" pathLength="1" style="animation-delay:2.16s" d="M11.8 45.8 33.8 23.8"/>
+<path class="t" pathLength="1" style="animation-delay:2.20s" d="M13.1 47.1 35.1 25.1"/>
+<path class="t" pathLength="1" style="animation-delay:2.24s" d="M14.5 48.5 36.5 26.5"/>
+<path class="t" pathLength="1" style="animation-delay:2.28s" d="M15.9 49.9 37.9 27.9"/>
+<path class="t" pathLength="1" style="animation-delay:2.32s" d="M17.3 51.3 39.3 29.3"/>
+<path class="t" pathLength="1" style="animation-delay:2.36s" d="M18.7 52.7 40.7 30.7"/>
+</g>
+<g class="n" opacity="0"><path d="M0 0 9-11" stroke="#f8fafc" stroke-width="2" stroke-linecap="round"/><path d="M7.5-9.2C13-13 14-4 9-3" fill="none" stroke="#fbbf24" stroke-width="1"/></g></svg>

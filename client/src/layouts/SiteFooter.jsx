@@ -4,11 +4,10 @@ import { ArrowRight, ArrowUp, LayoutGrid, Mail, MapPin, Phone } from "lucide-rea
 import { APP_NAME, CONTACT } from "../config/app.js";
 import { slug } from "../site/content.js";
 import { GROUP_ICONS, HEADER_GROUPS } from "../site/HeaderMenus.jsx";
-import LiveStitch from "../site/LiveStitch.jsx";
 import { HOME } from "../site/home.js";
 import { Cloth, Reveal } from "../site/motion.jsx";
 import { useSite } from "../site/shared.jsx";
-import { siteLinks } from "./SiteHeader.jsx";
+import { Mark, siteLinks } from "./SiteHeader.jsx";
 
 const Title = ({ children }) => (
   <h2 className="text-sm font-semibold text-amber-300">{children}<span aria-hidden="true" className="mt-2 block w-10 border-t-2 border-dashed border-amber-300" /></h2>
@@ -32,7 +31,7 @@ export default function SiteFooter() {
       <Cloth />
       <div className={`relative mx-auto grid max-w-[1600px] gap-10 px-5 py-12 sm:grid-cols-2 sm:px-8 sm:py-16 lg:gap-12 ${reach.length ? "lg:grid-cols-[1.4fr_1fr_1fr_1fr]" : "lg:grid-cols-[1.6fr_1fr_1.2fr]"}`}>
         <Reveal>
-          <Link to="/" className="flex items-center gap-3 text-lg font-semibold"><LiveStitch design="lotus" className="w-20" />{APP_NAME}</Link>
+          <Link to="/" className="flex items-center gap-3 text-lg font-semibold"><Mark />{APP_NAME}</Link>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-teal-50/70">{words.hero.text}</p>
           <Link to="/contact" className="group mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-amber-400 px-5 text-sm font-medium text-teal-950 transition duration-300 hover:-translate-y-0.5 hover:bg-amber-300">{home.faq.talk}<ArrowRight aria-hidden="true" className="size-4 transition group-hover:translate-x-1" /></Link>
         </Reveal>

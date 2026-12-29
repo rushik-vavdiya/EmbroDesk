@@ -1,5 +1,5 @@
-// App name shown across the site. Set VITE_APP_NAME in client/.env
-export const APP_NAME = import.meta.env.VITE_APP_NAME || "Rushik Embroidery Work";
+// The app's name, the same before and after login. Also written in index.html.
+export const APP_NAME = "EmbroDesk";
 
 // Optional details for the website's contact page. Empty ones are not shown.
 export const CONTACT = {
