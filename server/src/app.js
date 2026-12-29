@@ -7,6 +7,7 @@ import { env, isProduction } from "./config/env.js";
 import { pickLang } from "./core/i18n.js";
 import v1Routes from "./routes/v1.routes.js";
 import { apiLimiter } from "./middlewares/rateLimit.middleware.js";
+import { compressJson } from "./middlewares/compress.middleware.js";
 import { notFound, errorHandler } from "./middlewares/error.middleware.js";
 
 const app = express();
@@ -30,6 +31,7 @@ app.use((req, res, next) => {
 app.use(helmet());
 app.use(cors({ origin: env.FRONTEND_URL, credentials: true, exposedHeaders: ["Content-Disposition", "X-Request-Id"] }));
 app.use("/api/v1", apiLimiter);
+app.use(compressJson);
 const json = express.json({ limit: "500kb" });
 // Design files are bigger: their routes read the body themselves, after the login check
 app.use((req, res, next) => (req.path.startsWith("/api/v1/designs") ? next() : json(req, res, next)));

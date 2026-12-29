@@ -15,7 +15,7 @@ const baseQuery = async ({ url, params }) => {
   }
 };
 export const erp = createApi({
-  reducerPath: "erp", baseQuery, tagTypes: ["Data"], keepUnusedDataFor: 60, refetchOnReconnect: true,
+  reducerPath: "erp", baseQuery, tagTypes: ["Data"], keepUnusedDataFor: 120, refetchOnReconnect: true,
   endpoints: (build) => ({ get: build.query({ query: (arg) => arg, providesTags: ["Data"] }) }),
 });
 export const store = configureStore({ reducer: { [erp.reducerPath]: erp.reducer }, middleware: (m) => m().concat(erp.middleware) });
@@ -23,7 +23,7 @@ export const refreshData = () => store.dispatch(erp.util.invalidateTags(["Data"]
 export const clearData = () => store.dispatch(erp.util.resetApiState());
 
 // const { data, isLoading, error } = useApi("/orders", { stage: "production" })
-export const useApi = (url, params, options = {}) => erp.useGetQuery({ url, params: clean(params) }, { skip: !url || options.skip, refetchOnMountOrArgChange: true, ...options });
+export const useApi = (url, params, options = {}) => erp.useGetQuery({ url, params: clean(params) }, { skip: !url || options.skip, refetchOnMountOrArgChange: 30, ...options });
 const clean = (p) => (p ? Object.fromEntries(Object.entries(p).filter(([, v]) => v !== undefined && v !== null && v !== "")) : undefined);
 
 export const newKey = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 12)}`);

@@ -1,6 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { io } from "socket.io-client";
 import toast from "react-hot-toast";
 import { dayKey, formatDate, formatMoney, formatNumber } from "../../../shared/format.js";
 import { api, getAccessToken, refreshSession } from "../api/client.js";
@@ -47,19 +46,22 @@ function useLive(userId) {
   tr.current = t;
   useEffect(() => {
     if (!userId || import.meta.env.MODE === "test") return;
-    const socket = io({ path: "/api/socket", auth: (cb) => cb({ token: getAccessToken() }), reconnectionDelayMax: 15000 });
-    let timer, connected = false;
+    let socket, stop = false, timer, connected = false;
     const soon = () => { clearTimeout(timer); timer = setTimeout(refreshData, 350); };
-    socket.on("connect", () => { if (connected) soon(); connected = true; });
-    socket.on("changed", ({ topic }) => { if (topic === "session") refreshSession().catch(() => {}); soon(); });
-    socket.on("notification", async ({ severity }) => {
-      soon();
-      const { data } = await api.get("/notifications", { params: { limit: 1, unread: true } }).catch(() => ({ data: {} }));
-      const n = data.data?.items?.[0];
-      if (n) (severity === "error" ? toast.error : toast)(n.message, { id: n._id, duration: 6000 });
+    import("socket.io-client").then(({ io }) => {
+      if (stop) return;
+      socket = io({ path: "/api/socket", auth: (cb) => cb({ token: getAccessToken() }), reconnectionDelayMax: 15000 });
+      socket.on("connect", () => { if (connected) soon(); connected = true; });
+      socket.on("changed", ({ topic }) => { if (topic === "session") refreshSession().catch(() => {}); soon(); });
+      socket.on("notification", async ({ severity }) => {
+        soon();
+        const { data } = await api.get("/notifications", { params: { limit: 1, unread: true } }).catch(() => ({ data: {} }));
+        const n = data.data?.items?.[0];
+        if (n) (severity === "error" ? toast.error : toast)(n.message, { id: n._id, duration: 6000 });
+      });
+      // The server ends a connection when its token expires; come back with the new one
+      socket.on("disconnect", (reason) => { if (reason === "io server disconnect") setTimeout(() => refreshSession().then(() => socket.connect()).catch(() => {}), 1500); });
     });
-    // The server ends a connection when its token expires; come back with the new one
-    socket.on("disconnect", (reason) => { if (reason === "io server disconnect") setTimeout(() => refreshSession().then(() => socket.connect()).catch(() => {}), 1500); });
-    return () => { clearTimeout(timer); socket.close(); };
+    return () => { stop = true; clearTimeout(timer); socket?.close(); };
   }, [userId]);
 }

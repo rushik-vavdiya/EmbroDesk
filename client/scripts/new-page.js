@@ -42,7 +42,7 @@ const addAtMarker = (target, marker, line) => {
   fs.writeFileSync(full, text.slice(0, start) + indent + line + "\n" + text.slice(start));
 };
 
-addAtMarker("App.jsx", "// new-page: imports", `import { ${camel} } from "./resources/${name}.jsx";`);
-addAtMarker("App.jsx", "{/* new-page: routes", `<Route path="/${plural}" element={<Allow module="${permission}"><ResourcePage key="/${plural}" config={${camel}} /></Allow>} />`);
+addAtMarker("Erp.jsx", "// new-page: imports", `import { ${camel} } from "./resources/${name}.jsx";`);
+addAtMarker("Erp.jsx", "{/* new-page: routes", `<Route path="/${plural}" element={<Allow module="${permission}"><ResourcePage key="/${plural}" config={${camel}} /></Allow>} />`);
 addAtMarker("config/nav.js", "// new-page: links", `{ to: "/${plural}", label: "${title}", icon: Tag, module: "${permission}" },`);
 console.log(`Created src/resources/${name}.jsx and added /${plural} to the routes and the menu.`);

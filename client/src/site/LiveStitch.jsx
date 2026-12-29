@@ -9,10 +9,10 @@ export default function LiveStitch({ design = "peacock", live, className = "size
   const id = useId(), box = useRef(null), canvas = useRef(null), needle = useRef(null);
 
   useEffect(() => {
-    const host = box.current, c = canvas.current, ctx = c.getContext?.("2d");
+    const host = box.current, c = canvas.current, ctx = c.getContext?.("2d", { alpha: true, desynchronized: true });
     if (!ctx) return;
     const list = stitchesOf(design), moving = live && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window;
-    let frame = 0, last = 0, clock = 0, sewn = 0, size = 0;
+    let frame = 0, last = 0, clock = 0, sewn = 0, size = 0, fade = "1", pin = "0", visible = false;
     const clear = () => {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, c.width, c.height);
@@ -40,19 +40,23 @@ export default function LiveStitch({ design = "peacock", live, className = "size
       if (clock > SEWING + RESTING) { clock = 0; clear(); }
       const share = Math.min(1, clock / SEWING);
       sewTo(Math.floor(share * list.length));
-      c.style.opacity = clock > SEWING + RESTING - 900 ? 0 : 1; // fade before starting again
+      const nextFade = clock > SEWING + RESTING - 900 ? "0" : "1"; // fade before starting again
+      if (nextFade !== fade) { fade = nextFade; c.style.opacity = fade; }
       const now = share < 1 && list[sewn]?.b;
-      needle.current.style.opacity = now ? 1 : 0;
+      const nextPin = now ? "1" : "0";
+      if (nextPin !== pin) { pin = nextPin; needle.current.style.opacity = pin; }
       if (now) needle.current.style.transform = `translate(${size * (0.5 + (now[0] * CLOTH) / 200)}px, ${size * (0.5 + (now[1] * CLOTH) / 200)}px)`;
       frame = requestAnimationFrame(step);
     };
-    const seen = new IntersectionObserver(([e]) => {
+    const play = () => {
       cancelAnimationFrame(frame);
       last = 0;
-      if (e.isIntersecting) frame = requestAnimationFrame(step); // rests while out of sight
-    });
+      if (visible && !document.hidden) frame = requestAnimationFrame(step); // rests while out of sight or the tab is in the background
+    };
+    const seen = new IntersectionObserver(([e]) => { visible = e.isIntersecting; play(); });
     seen.observe(host);
-    return () => { cancelAnimationFrame(frame); seen.disconnect(); sizes?.disconnect(); };
+    document.addEventListener("visibilitychange", play);
+    return () => { cancelAnimationFrame(frame); seen.disconnect(); sizes?.disconnect(); document.removeEventListener("visibilitychange", play); };
   }, [design, live]);
 
   return (

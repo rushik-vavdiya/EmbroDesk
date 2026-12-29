@@ -83,8 +83,11 @@ export const statusMinutes = async (ctx, { from, to, machineId, branchId }) => {
   return { by, reasons: [...reasons.values()].map((r) => ({ ...r, minutes: Math.round(r.minutes) })).sort((a, b) => b.minutes - a.minutes) };
 };
 export const performance = async (ctx, { from, to, branchId, machineId }) => {
-  const list = await Machine.find(ctx.where({ archived: false, ...(branchId && { branchId }), ...(machineId && { _id: machineId }) }, !branchId && "branchId")).select("code name heads safeRpm status price").sort("code").lean();
-  const [{ by, reasons }, made] = [await statusMinutes(ctx, { from, to, branchId, machineId }), await ProductionRecord.aggregate([{ $match: { businessId: ctx.businessId, status: "active", day: { $gte: from, $lte: to }, ...(machineId && { machineId: oid(machineId) }) } }, { $group: { _id: "$machineId", pieces: { $sum: "$goodPieces" }, rejects: { $sum: "$rejects" }, stitches: { $sum: "$stitches" }, machineStitches: { $sum: "$machineStitches" }, runMinutes: { $sum: "$runMinutes" }, downMinutes: { $sum: "$downtimeMinutes" }, earned: { $sum: "$earned" }, cost: { $sum: "$totalCost" } } }])];
+  const [list, { by, reasons }, made] = await Promise.all([
+    Machine.find(ctx.where({ archived: false, ...(branchId && { branchId }), ...(machineId && { _id: machineId }) }, !branchId && "branchId")).select("code name heads safeRpm status price").sort("code").lean(),
+    statusMinutes(ctx, { from, to, branchId, machineId }),
+    ProductionRecord.aggregate([{ $match: { businessId: ctx.businessId, status: "active", day: { $gte: from, $lte: to }, ...(machineId && { machineId: oid(machineId) }) } }, { $group: { _id: "$machineId", pieces: { $sum: "$goodPieces" }, rejects: { $sum: "$rejects" }, stitches: { $sum: "$stitches" }, machineStitches: { $sum: "$machineStitches" }, runMinutes: { $sum: "$runMinutes" }, downMinutes: { $sum: "$downtimeMinutes" }, earned: { $sum: "$earned" }, cost: { $sum: "$totalCost" } } }]),
+  ]);
   const rows = list.map((m) => {
     const t = by.get(String(m._id)) || { total: 0 }, p = made.find((x) => String(x._id) === String(m._id)) || { pieces: 0, rejects: 0, stitches: 0, machineStitches: 0, runMinutes: 0, downMinutes: 0, earned: 0, cost: 0 };
     const open = t.total - (t.offline || 0), rated = p.runMinutes * m.safeRpm;
@@ -96,14 +99,20 @@ export const performance = async (ctx, { from, to, branchId, machineId }) => {
 export const detail = async (ctx, id) => {
   const machine = await machines.get(ctx, id);
   const to = ctx.today(), from = addDays(to, -29);
-  const [history, upkeep, perf] = [await MachineStatusLog.find(ctx.where({ machineId: id })).sort("-startedAt").limit(50).lean(), await MachineMaintenance.find(ctx.where({ machineId: id, archived: false })).sort("-createdAt").limit(50).lean(), await performance(ctx, { from, to, machineId: id })];
-  const heads = await ProductionRecord.aggregate([{ $match: { businessId: ctx.businessId, machineId: oid(id), status: "active" } }, { $unwind: "$headRejects" }, { $group: { _id: "$headRejects.head", rejects: { $sum: "$headRejects.qty" } } }, { $sort: { _id: 1 } }]);
+  const [history, upkeep, perf, heads] = await Promise.all([
+    MachineStatusLog.find(ctx.where({ machineId: id })).sort("-startedAt").limit(50).lean(),
+    MachineMaintenance.find(ctx.where({ machineId: id, archived: false })).sort("-createdAt").limit(50).lean(),
+    performance(ctx, { from, to, machineId: id }),
+    ProductionRecord.aggregate([{ $match: { businessId: ctx.businessId, machineId: oid(id), status: "active" } }, { $unwind: "$headRejects" }, { $group: { _id: "$headRejects.head", rejects: { $sum: "$headRejects.qty" } } }, { $sort: { _id: 1 } }]),
+  ]);
   return { machine, history, maintenance: upkeep, performance: perf.rows[0], downtime: perf.reasons, headRejects: heads.map((h) => ({ head: h._id, rejects: h.rejects })), from, to };
 };
 export const floor = async (ctx, branchId) => {
   const list = await Machine.find(ctx.where({ archived: false, ...(branchId && { branchId }) }, !branchId && "branchId")).select("code name status statusSince statusReason heads headFaults location branchId safeRpm").sort("code").lean();
-  const jobs = await ProductionAssignment.find(ctx.where({ status: { $in: ["running", "planned", "paused"] }, machineId: { $in: list.map((m) => m._id) } })).sort("plannedStart").populate([{ path: "orderId", select: "number priority dueDay", match: { businessId: ctx.businessId } }]).lean();
-  const today = await ProductionRecord.aggregate([{ $match: { businessId: ctx.businessId, day: ctx.today(), status: "active" } }, { $group: { _id: "$machineId", pieces: { $sum: "$goodPieces" }, stitches: { $sum: "$stitches" } } }]);
+  const [jobs, today] = await Promise.all([
+    ProductionAssignment.find(ctx.where({ status: { $in: ["running", "planned", "paused"] }, machineId: { $in: list.map((m) => m._id) } })).sort("plannedStart").populate([{ path: "orderId", select: "number priority dueDay", match: { businessId: ctx.businessId } }]).lean(),
+    ProductionRecord.aggregate([{ $match: { businessId: ctx.businessId, day: ctx.today(), status: "active" } }, { $group: { _id: "$machineId", pieces: { $sum: "$goodPieces" }, stitches: { $sum: "$stitches" } } }]),
+  ]);
   return list.map((m) => {
     const mine = jobs.filter((j) => String(j.machineId) === String(m._id)), job = mine.find((j) => j.status === "running") || mine[0], t = today.find((x) => String(x._id) === String(m._id));
     return { ...m, faults: m.headFaults.filter((f) => !f.fixedAt).length, headFaults: undefined, job: job && { _id: job._id, order: job.orderId?.number, item: job.title, qty: job.qty, doneQty: job.doneQty, status: job.status, plannedEnd: job.plannedEnd }, pieces: t?.pieces || 0, stitches: t?.stitches || 0 };

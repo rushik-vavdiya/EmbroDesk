@@ -15,7 +15,21 @@ export default defineConfig(({ mode }) => {
     server: { port, strictPort: true, proxy, fs: { allow: [".."] } },
     preview: { port, strictPort: true, proxy },
     worker: { format: "es" },
-    build: { chunkSizeWarningLimit: 900 },
+    build: {
+      chunkSizeWarningLimit: 900,
+      rollupOptions: {
+        output: {
+          // Keep React in its own file so a named vendor chunk cannot pull charts or the studio onto the home page.
+          // Icons stay together, so the first visit is not dozens of tiny requests.
+          manualChunks(id) {
+            const path = id.replaceAll("\\", "/");
+            if (!path.includes("node_modules")) return;
+            if (path.includes("/lucide-react/")) return "icons";
+            if (path.includes("/react-dom/") || path.includes("/react/") || path.includes("/scheduler/") || path.includes("/react-router")) return "react";
+          },
+        },
+      },
+    },
     test: { environment: "jsdom", include: ["test/**/*.test.{js,jsx}"], globals: true, setupFiles: ["test/setup.js"], env: { VITE_APP_NAME: "Embroidery ERP" } },
   };
 });

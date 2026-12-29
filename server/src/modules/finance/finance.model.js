@@ -20,7 +20,7 @@ export const Invoice = defineModel("Invoice", {
   orderIds: [ref("ProductionOrder")], challanIds: [ref("Challan")], againstId: ref("Invoice"), interstate: Boolean, discountInput: money, lines: [line],
   gross: money, discount: money, taxable: money, cgst: money, sgst: money, igst: money, roundOff: { type: Number, default: 0 }, total: money,
   paid: money, credited: money, balance: money, status: { type: String, enum: ["draft", "posted", "cancelled"], default: "draft" }, cancelReason: text, notes: text, terms: text, lastReminderAt: Date,
-}, { indexes: [[{ kind: 1, number: 1 }, { unique: true, partialFilterExpression: { number: { $type: "string" } } }], [{ partyId: 1, status: 1 }], [{ status: 1, dueDay: 1 }], [{ kind: 1, day: 1 }]] });
+}, { indexes: [[{ kind: 1, number: 1 }, { unique: true, partialFilterExpression: { number: { $type: "string" } } }], [{ partyId: 1, status: 1 }], [{ status: 1, dueDay: 1 }], [{ kind: 1, day: 1 }], [{ status: 1, kind: 1, balance: 1 }]] });
 
 export const Payment = defineModel("Payment", {
   number: String, direction: { type: String, enum: ["in", "out"], required: true }, partyId: ref("Party", { required: true }), accountId: ref("Account", { required: true }), day: { ...day, required: true }, amount: money,

@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
 import { Provider } from "react-redux";
 import { Toaster } from "react-hot-toast";
-import "./lib/i18n.js";
+import { ready } from "./lib/i18n.js";
 import { store } from "./store/index.js";
 import AuthProvider from "./context/AuthProvider.jsx";
 import BusinessProvider from "./context/BusinessProvider.jsx";
@@ -35,6 +35,7 @@ const router = createBrowserRouter([{
   ),
 }]);
 
+await ready;
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <Provider store={store}>
