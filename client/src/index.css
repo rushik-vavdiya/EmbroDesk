@@ -1,13 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource/inter/latin-400.css";
-@import "@fontsource/inter/latin-500.css";
-@import "@fontsource/inter/latin-600.css";
-@import "@fontsource/noto-sans-gujarati/gujarati-400.css";
-@import "@fontsource/noto-sans-gujarati/gujarati-500.css";
-@import "@fontsource/noto-sans-gujarati/gujarati-600.css";
-@import "@fontsource/noto-sans-devanagari/devanagari-400.css";
-@import "@fontsource/noto-sans-devanagari/devanagari-500.css";
-@import "@fontsource/noto-sans-devanagari/devanagari-600.css";
+@import "./fonts.css";
 
 /* Design tokens. Change fonts, colours or motion here, the whole site follows. */
 @theme {

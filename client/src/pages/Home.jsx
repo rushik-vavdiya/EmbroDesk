@@ -34,7 +34,7 @@ function Hero() {
             <Link to="/how-it-works" className={`${big} border border-white/40 text-white hover:bg-white/10`}>{words.howNav}</Link>
           </div>
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-teal-50/80">
-            {h.points.map((p, i) => { const Icon = POINT_ICONS[i]; return <li key={i} style={after(350 + i * 100)} className="flex animate-rise items-center gap-2"><Icon aria-hidden className="size-4 text-amber-300" />{p}</li>; })}
+            {h.points.map((p, i) => { const Icon = POINT_ICONS[i]; return <li key={i} style={after(350 + i * 100)} className={`flex animate-rise items-center gap-2 ${i ? "" : "language-names"}`}><Icon aria-hidden className="size-4 text-amber-300" />{p}</li>; })}
           </ul>
         </div>
 

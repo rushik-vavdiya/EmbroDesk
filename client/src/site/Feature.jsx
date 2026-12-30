@@ -7,7 +7,7 @@ import { useAuth } from "../context/AuthContext.js";
 import useAuthModal from "../hooks/useAuthModal.js";
 import { ADD } from "./actions.js";
 import { TOPICS, slug } from "./content.js";
-import { FORMS, LINKS } from "./forms.js";
+import { FIELDS, LINKS } from "./forms.js";
 import { SCREENS, screenOf, useSite } from "./shared.jsx";
 import Guide, { WITH_GUIDE } from "./Guide.jsx";
 
@@ -21,12 +21,11 @@ function Go({ to, className, children }) {
 }
 
 // What a visitor would fill in, and the way in
-function AddForm({ config }) {
+function AddForm({ fields }) {
   const { openAuth } = useAuthModal(), { t, words } = useSite();
-  const fields = Array.isArray(config.form) ? config.form.filter((f) => f.label && !f.show && !f.virtual && f.type !== "note").slice(0, 8) : [];
   return (
     <>
-      {fields.length > 0 && <ul className="mb-5 flex flex-wrap gap-2">{fields.map((f) => <li key={f.key} className="rounded-lg border border-stone-200 bg-stone-50 px-3 py-1.5 text-sm text-stone-700">{t(f.label)}{f.required && <span className="text-red-700"> *</span>}</li>)}</ul>}
+      {fields.length > 0 && <ul className="mb-5 flex flex-wrap gap-2">{fields.map((f) => <li key={f} className="rounded-lg border border-stone-200 bg-stone-50 px-3 py-1.5 text-sm text-stone-700">{t(f.replace("*", ""))}{f.endsWith("*") && <span className="text-red-700"> *</span>}</li>)}</ul>}
       <div className="rounded-lg bg-teal-50 p-5 text-center">
         <p className="text-sm text-teal-900">{words.loginText}</p>
         <div className="mt-4 flex flex-col justify-center gap-3 sm:flex-row"><Button size="lg" onClick={() => openAuth("login")}>{t("Log in")}</Button><Button size="lg" variant="secondary" onClick={() => openAuth("register")}>{t("Register your business")}</Button></div>
@@ -40,7 +39,7 @@ export default function Feature() {
   const screen = SCREENS.find((s) => slug(s.to) === topic);
   if (!screen) return <div className="mx-auto max-w-2xl space-y-3 px-5 py-16"><Link to="/features" className="link">{words.all}</Link><p>{words.none}</p></div>;
   if (user) return <Navigate to={screen.to} replace />;
-  const { what } = TOPICS[screen.to][language], config = FORMS[screen.to], add = ADD[screen.to], Icon = screen.icon;
+  const { what } = TOPICS[screen.to][language], fields = FIELDS[screen.to], add = ADD[screen.to], Icon = screen.icon;
   const tabs = NAV.find((g) => g.items.includes(screen)).items.filter((i) => TOPICS[i.to] && !i.hidden);
   const [before, after] = LINKS[screen.to] || [[], []];
   const links = [[words.first, before], [words.then, after]].filter(([, list]) => list.length);
@@ -55,7 +54,7 @@ export default function Feature() {
               <h1 className="text-2xl font-semibold tracking-tight">{t(screen.label)}</h1>
               <p className="mt-1 text-sm leading-relaxed text-stone-600">{rich(what)}</p>
             </div>
-            <Go to={screen.to} className={`${line} max-sm:w-full`}>{config ? words.seeList : t("Open")}</Go>
+            <Go to={screen.to} className={`${line} max-sm:w-full`}>{fields ? words.seeList : t("Open")}</Go>
           </div>
           {tabs.length > 1 && <nav className="flex gap-1 overflow-x-auto border-t border-stone-200 px-2 sm:px-4">{tabs.map((i) => <Link key={i.to} to={`/features/${slug(i.to)}`} aria-current={i === screen ? "page" : undefined} className={`shrink-0 border-b-2 px-3 py-3 text-sm font-medium ${i === screen ? "border-teal-700 text-teal-900" : "border-transparent text-stone-500 hover:text-stone-900"}`}>{t(i.label)}</Link>)}</nav>}
         </header>
@@ -70,11 +69,11 @@ export default function Feature() {
             ))}
           </Guide>
           <section className="panel min-w-0 self-start p-4 sm:p-6">
-            {config ? (
+            {fields ? (
               <>
                 <h2 className="text-lg font-semibold">{t(add[0])}</h2>
                 <p className="mt-1 mb-5 text-sm text-stone-500">{words.must}</p>
-                <AddForm config={config} />
+                <AddForm fields={fields} />
               </>
             ) : (
               <>

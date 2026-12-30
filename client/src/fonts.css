@@ -1,0 +1,24 @@
+/* The site's fonts. A browser downloads a font file only when a character from its range is on the page,
+   so an English visit does not load Gujarati and Hindi. The ranges are exactly the characters inside each file. */
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/latin-600.css";
+
+@font-face { font-family: "Noto Sans Gujarati"; font-style: normal; font-display: swap; font-weight: 400; src: url("@fontsource/noto-sans-gujarati/files/noto-sans-gujarati-gujarati-400-normal.woff2") format("woff2"); unicode-range: U+0951-0952, U+0964-0965, U+0A81-0AFF, U+200C-200D, U+25CC, U+A830-A839; }
+@font-face { font-family: "Noto Sans Gujarati"; font-style: normal; font-display: swap; font-weight: 500; src: url("@fontsource/noto-sans-gujarati/files/noto-sans-gujarati-gujarati-500-normal.woff2") format("woff2"); unicode-range: U+0951-0952, U+0964-0965, U+0A81-0AFF, U+200C-200D, U+25CC, U+A830-A839; }
+@font-face { font-family: "Noto Sans Gujarati"; font-style: normal; font-display: swap; font-weight: 600; src: url("@fontsource/noto-sans-gujarati/files/noto-sans-gujarati-gujarati-600-normal.woff2") format("woff2"); unicode-range: U+0951-0952, U+0964-0965, U+0A81-0AFF, U+200C-200D, U+25CC, U+A830-A839; }
+
+/* The rupee sign alone, cut from the same Gujarati font (1 KB), so an amount does not load the whole script */
+@font-face { font-family: "Noto Sans Gujarati"; font-style: normal; font-display: swap; font-weight: 400; src: url("./fonts/noto-sans-gujarati-rupee-400.woff") format("woff"); unicode-range: U+20B9; }
+@font-face { font-family: "Noto Sans Gujarati"; font-style: normal; font-display: swap; font-weight: 500; src: url("./fonts/noto-sans-gujarati-rupee-500.woff") format("woff"); unicode-range: U+20B9; }
+@font-face { font-family: "Noto Sans Gujarati"; font-style: normal; font-display: swap; font-weight: 600; src: url("./fonts/noto-sans-gujarati-rupee-600.woff") format("woff"); unicode-range: U+20B9; }
+
+@font-face { font-family: "Noto Sans Devanagari"; font-style: normal; font-display: swap; font-weight: 400; src: url("@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-400-normal.woff2") format("woff2"); unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09; }
+@font-face { font-family: "Noto Sans Devanagari"; font-style: normal; font-display: swap; font-weight: 500; src: url("@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-500-normal.woff2") format("woff2"); unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09; }
+@font-face { font-family: "Noto Sans Devanagari"; font-style: normal; font-display: swap; font-weight: 600; src: url("@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-600-normal.woff2") format("woff2"); unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09; }
+
+/* Only the words ગુજરાતી and हिन्दी, for the line on the home page that names the languages (about 3 KB
+   instead of both whole fonts). Its own family name, so real Gujarati and Hindi text never mixes with it. */
+@font-face { font-family: "Language Names"; font-style: normal; font-display: swap; font-weight: 400; src: url("./fonts/name-gujarati-400.woff") format("woff"); unicode-range: U+0A97, U+0A9C, U+0AA4, U+0AB0, U+0ABE, U+0AC0-0AC1; }
+@font-face { font-family: "Language Names"; font-style: normal; font-display: swap; font-weight: 400; src: url("./fonts/name-hindi-400.woff") format("woff"); unicode-range: U+0926, U+0928, U+0939, U+093F-0940, U+094D; }
+.language-names { font-family: "Inter", "Language Names", ui-sans-serif, system-ui, sans-serif; }

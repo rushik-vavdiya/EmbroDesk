@@ -1,15 +1,25 @@
-// The real add form of each screen, so it can sit on the website page itself
-import * as money from "../resources/money.jsx";
-import * as people from "../resources/people.jsx";
-import * as work from "../resources/production.jsx";
-import * as sales from "../resources/sales.jsx";
-
-export const FORMS = {
-  "/orders": sales.orders, "/quotations": sales.quotations, "/parties": sales.parties, "/rate-cards": sales.rateCards,
-  "/production": work.production, "/subcontract": work.subcontract, "/machines": work.machines, "/maintenance": work.maintenance,
-  "/inventory": work.items, "/movements": work.movements, "/purchases": work.purchaseOrders, "/warehouses": work.warehouses,
-  "/payments": money.payments, "/expenses": money.expenses, "/loans": money.loans,
-  "/employees": people.employees, "/leave": people.leaves, "/advances": people.advances,
+// The first fields of each screen's add form, for its website page; * = required.
+// Plain text on purpose: importing the real forms would send the whole app to every visitor.
+// test/website.test.js checks that this list matches the real forms in resources/.
+export const FIELDS = {
+  "/orders": ["Customer*", "Order type*", "Date*", "Due date", "Priority*", "Customer's reference", "Notes"],
+  "/quotations": [],
+  "/parties": ["Name*", "Code", "Type*", "Contact person", "Phone", "Email", "GSTIN", "Address"],
+  "/rate-cards": ["Name*", "Party", "Direction*", "Charged by*", "Rate*", "Product type", "Work type", "Valid from"],
+  "/production": ["Entry type*", "Date*", "Shift", "Order*", "Machine*", "Operator", "Pieces made*", "Rejects"],
+  "/subcontract": ["Subcontractor*", "Process*", "Order*", "Date*", "Due date", "Vehicle", "Quantity*", "Rate per piece*"],
+  "/machines": ["Name*", "Code", "Machine type", "Manufacturer", "Model", "Serial number", "Heads*", "Needles per head*"],
+  "/maintenance": [],
+  "/inventory": ["Name*", "Code", "Category*", "Unit*", "Shade code", "Colour", "Supplier", "Minimum stock"],
+  "/movements": ["Movement*", "Date*", "Item*", "Warehouse*", "Quantity*"],
+  "/purchases": ["Supplier*", "Deliver to*", "Date*", "Expected", "Items*", "Notes"],
+  "/warehouses": ["Name*", "Address"],
+  "/payments": ["Direction*", "Party*", "Amount*", "Date*", "Mode*", "Account*", "Reference", "Notes"],
+  "/expenses": ["Type*", "Date*", "Amount before tax*", "Tax rate", "Machine", "Order", "Bill number", "Notes"],
+  "/loans": ["Name*", "Lender", "Loan amount*", "Received in*", "Interest rate*", "Months*", "Start date*", "Notes"],
+  "/employees": ["Name*", "Code", "Phone", "Designation", "Joining date", "Leaving date", "Shift", "Usual machine"],
+  "/leave": ["Employee*", "Type*", "From*", "To*", "Reason"],
+  "/advances": ["Employee*", "Amount*", "Date*", "Paid from*", "Note"],
 };
 
 // What to have ready before a screen, and where to go after it

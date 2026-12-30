@@ -22,12 +22,14 @@ export const loadStrings = () => (loading ||= import("../../../shared/i18n/strin
   const { gu, hi } = parseStrings(strings);
   i18n.addResourceBundle("gu", "translation", gu, true, true);
   i18n.addResourceBundle("hi", "translation", hi, true, true);
-}));
+}).catch((error) => { loading = undefined; throw error; })); // a lost connection must not block the next try
 
 const change = i18n.changeLanguage.bind(i18n);
+let wanted; // the last choice wins, also when an earlier one is still loading
 i18n.changeLanguage = async (lng, callback) => {
+  wanted = lng;
   if (lng === "gu" || lng === "hi") await loadStrings();
-  return change(lng, callback);
+  return wanted === lng ? change(lng, callback) : i18n.t;
 };
 
 export const ready = i18n.language === "en" ? Promise.resolve() : loadStrings();

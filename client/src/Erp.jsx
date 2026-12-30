@@ -1,9 +1,12 @@
 import { lazy } from "react";
+import { Provider } from "react-redux";
 import { Navigate, Route, Routes } from "react-router-dom";
 import AppShell from "./layouts/AppShell.jsx";
 import ProtectedRoute, { Allow } from "./routes/ProtectedRoute.jsx";
 import ResourcePage from "./components/ui/ResourcePage.jsx";
 import NotFound from "./pages/NotFound.jsx";
+import { store } from "./store/index.js";
+import "./context/BusinessData.jsx"; // comes with this file, so the business profile is asked for without another wait
 import { ROLES } from "./config/roles.js";
 import * as money from "./resources/money.jsx";
 import * as people from "./resources/people.jsx";
@@ -40,25 +43,27 @@ const LISTS = [
 // Logged-in screens load only after someone opens the app, so the public website stays light
 export default function Erp() {
   return (
-    <Routes>
-      <Route element={<ProtectedRoute />}>
-        <Route element={<AppShell />}>
-          <Route path="/profile" element={<Profile />} />
-          <Route path="/start" element={<Navigate to="/dashboard" replace />} />
-          <Route path="/manage" element={<Navigate to="/dashboard" replace />} />
-          {/* alerts and import are open to every role; each section checks its own permission */}
-          {["/settings", "/settings/:section"].map((path) => <Route key={path} path={path} element={<Settings />} />)}
-          <Route element={<ProtectedRoute roles={[ROLES.SUPER_ADMIN]} />}>
-            <Route path="/admin" element={<Businesses />} />
-            <Route path="/admin/users" element={<AdminUsers />} />
-            <Route path="/admin/messages" element={<ContactMessages />} />
+    <Provider store={store}>
+      <Routes>
+        <Route element={<ProtectedRoute />}>
+          <Route element={<AppShell />}>
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/start" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/manage" element={<Navigate to="/dashboard" replace />} />
+            {/* alerts and import are open to every role; each section checks its own permission */}
+            {["/settings", "/settings/:section"].map((path) => <Route key={path} path={path} element={<Settings />} />)}
+            <Route element={<ProtectedRoute roles={[ROLES.SUPER_ADMIN]} />}>
+              <Route path="/admin" element={<Businesses />} />
+              <Route path="/admin/users" element={<AdminUsers />} />
+              <Route path="/admin/messages" element={<ContactMessages />} />
+            </Route>
+            {PAGES.map(([path, module, Page]) => <Route key={path} path={path} element={<Allow module={module}><Page /></Allow>} />)}
+            {LISTS.map(([path, config]) => <Route key={path} path={path} element={<Allow module={config.module}><ResourcePage key={path} config={config} /></Allow>} />)}
+            {/* new-page: routes (npm run new-page adds lines above this) */}
+            <Route path="*" element={<NotFound />} />
           </Route>
-          {PAGES.map(([path, module, Page]) => <Route key={path} path={path} element={<Allow module={module}><Page /></Allow>} />)}
-          {LISTS.map(([path, config]) => <Route key={path} path={path} element={<Allow module={config.module}><ResourcePage key={path} config={config} /></Allow>} />)}
-          {/* new-page: routes (npm run new-page adds lines above this) */}
-          <Route path="*" element={<NotFound />} />
         </Route>
-      </Route>
-    </Routes>
+      </Routes>
+    </Provider>
   );
 }

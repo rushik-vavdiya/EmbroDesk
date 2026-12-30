@@ -12,11 +12,13 @@ export const compressJson = (req, res, next) => {
     if (res.headersSent || res.get("Content-Encoding")) return json(body);
     const raw = Buffer.from(JSON.stringify(body));
     if (raw.length < MIN) return json(body);
+    res.vary("Accept-Encoding"); // keeps the "Origin" that cors has set
+    res.set("Content-Type", "application/json; charset=utf-8");
+    res.set("ETag", req.app.get("etag fn")(raw));
+    if (req.fresh) { res.status(304).end(); return res; } // the browser already has this answer
     gzipAsync(raw).then((zipped) => {
       if (res.headersSent) return;
       res.set("Content-Encoding", "gzip");
-      res.set("Vary", "Accept-Encoding");
-      res.set("Content-Type", "application/json; charset=utf-8");
       res.set("Content-Length", String(zipped.length));
       res.end(zipped);
     }).catch(() => json(body));

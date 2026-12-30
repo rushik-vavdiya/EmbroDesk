@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Provider } from "react-redux";
 import { useTranslation } from "react-i18next";
 import { Bell, CircleHelp, Languages, LogOut, Menu as MenuIcon, Search, UserRound, X } from "lucide-react";
 import toast from "react-hot-toast";
@@ -15,7 +16,7 @@ import { useAuth } from "../context/AuthContext.js";
 import { useErp } from "../context/BusinessProvider.jsx";
 import { LANGUAGE_NAMES } from "../lib/i18n.js";
 import { updateProfile } from "../api/auth.api.js";
-import { send, useApi } from "../store/index.js";
+import { send, store as data, useApi } from "../store/index.js";
 import SetPassword from "../pages/SetPassword.jsx";
 import Drawer from "../components/ui/Drawer.jsx";
 import { HeaderMenus, HeaderMenusMobile } from "../site/HeaderMenus.jsx";
@@ -52,6 +53,9 @@ export default function AppShell() {
     </div>
   );
 }
+
+// On the website the header brings its own data store; inside the app Erp.jsx gives it
+export const WebsiteAppHeader = () => <Provider store={data}><AppHeader /></Provider>;
 
 // The header of every page for a logged-in person, in the app and on the website
 export function AppHeader() {

@@ -8,7 +8,7 @@ export const FinancialTransaction = defineModel("FinancialTransaction", {
   day: { ...day, required: true }, refType: { type: String, required: true }, refId: ref(undefined), refKey: String, number: text, narration: text, branchId: ref("Branch"),
   lines: [{ _id: false, code: { type: String, required: true }, group: { type: String, required: true }, debit: money, credit: money, partyId: ref("Party"), accountId: ref("Account"), orderId: ref("ProductionOrder"), machineId: ref("Machine"), employeeId: ref("Employee"), category: String }],
   reversalOf: ref("FinancialTransaction"), reversedBy: ref("FinancialTransaction"),
-}, { indexes: [[{ day: 1 }], [{ refType: 1, refId: 1 }], [{ "lines.partyId": 1, day: 1 }], [{ refType: 1, refKey: 1 }, { unique: true, partialFilterExpression: { refKey: { $type: "string" } } }]] });
+}, { indexes: [[{ day: 1 }], [{ refType: 1, refId: 1 }], [{ "lines.partyId": 1, day: 1 }], [{ "lines.orderId": 1 }], [{ refType: 1, refKey: 1 }, { unique: true, partialFilterExpression: { refKey: { $type: "string" } } }]] });
 
 const line = {
   orderId: ref("ProductionOrder"), itemId: ref(undefined), description: { type: String, required: true }, hsn: text, qty: num, unit: text, rate: money, amount: money, discount: money, taxable: money,
